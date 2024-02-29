@@ -7,7 +7,6 @@ import javax.swing.text.Highlighter;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
-import no.uib.inf101.tetris.model.GameState;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -56,26 +55,7 @@ public class TetrisView extends JPanel {
                 viewableTetrisModel.getDimension(), CELLMARGIN);
                 
         drawCells(g2, viewableTetrisModel.getTilesOnBoard(), converter, colorTheme);
-        drawCells(g2, viewableTetrisModel.getFallingPiece(), converter, colorTheme);
-
-		if (viewableTetrisModel.getGameState() == GameState.GAME_OVER) {
-			drawGameOver(g2);
-		}
     }
-
-	private void drawGameOver(Graphics2D g2) {
-		Rectangle2D box = new Rectangle2D.Double(
-                0,
-				0,
-                this.getWidth(),
-                this.getHeight());
-        g2.setColor(colorTheme.getPopUpColor());
-        g2.fill(box);
-
-		g2.setColor(Color.WHITE);
-    	g2.setFont(new Font("Monospaced", Font.BOLD, 50));
-    	Inf101Graphics.drawCenteredString(g2, "GAME OVER", getBounds());
-	}
 
     private static void drawCells(Graphics2D g2, Iterable<GridCell<Character>> iterable,
             CellPositionToPixelConverter converter, ColorTheme colorTheme) {

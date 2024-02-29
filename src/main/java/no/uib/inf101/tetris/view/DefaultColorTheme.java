@@ -6,21 +6,18 @@ public class DefaultColorTheme implements ColorTheme {
 
     @Override
     public Color getCellColor(Character c) {
-        Color color = switch (c) {
-            case 'L' -> Color.RED;
-            case 'J' -> Color.GREEN;
-            case 'S' -> Color.YELLOW;
-            case 'Z' -> Color.CYAN;
-			case 'T' -> Color.WHITE;
-			case 'I' -> Color.MAGENTA;
-			case 'O' -> Color.BLUE;
-			
-            case '-' -> Color.BLACK;
-            default -> throw new IllegalArgumentException(
-                    "No available color for '" + c + "'");
-        };
-        return color;
+      Color color = switch(c) {
+        case 'r' -> Color.RED;
+        case 'g' -> Color.GREEN;
+        case 'y' -> Color.YELLOW;
+        case 'b' -> Color.BLUE;
+        case '-' -> Color.BLACK;
+        default -> throw new IllegalArgumentException(
+            "No available color for '" + c + "'");
+      };
+      return color;
     }
+    
 
     @Override
     public Color getFrameColor() {
