@@ -1,19 +1,15 @@
 package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Color;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
 import no.uib.inf101.grid.CellPosition;
-import no.uib.inf101.grid.GridCell;
 
 
 public class Brick {
 
     private CellPosition pos;
     private Color color;
-    private boolean isDestroyed; //Kan jeg definere fasong på en annen måte? Bruker ikke boolean til noe..
+    private boolean isDestroyed; 
     private char property;
 
     public Brick(CellPosition pos, Color color){
@@ -34,19 +30,24 @@ public class Brick {
     //     return list.iterator();
     // }
 
+    public void isHit() {
+        this.isDestroyed = true;
+    }
+
+
     public Brick addProperty(char property) {
-        return null;
+        return null; //Må implementere senere
     }
 
     public CellPosition getPos(){
-        return pos;
+        return this.pos;
     }
 
     public boolean isDestroyed(){
-        return isDestroyed;
+        return this.isDestroyed;
     }
 
     public Color getColor(){
-        return color;
+        return this.color;
     }
 }

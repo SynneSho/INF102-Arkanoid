@@ -33,7 +33,7 @@ public class ArkanoidBoard extends Grid<Color> {
         int colorIndex = 0;
 
         for (int row = 2; row < 10; row++) {
-            for (int col = 4; col < this.cols() - 4; col += 2) {
+            for (int col = 4; col < this.cols() - 5; col += 2) {
                 CellPosition cellPos = new CellPosition(row, col);
                 Brick brick = new Brick(cellPos, listOfColors.get(colorIndex));
                 listOfBricks.add(brick);
@@ -55,8 +55,6 @@ public class ArkanoidBoard extends Grid<Color> {
      * 
      * @param bricks List of bricks to place on
      *               the board
-     * @throws IndexOutOfBoundsException if the position
-     * is not in the grid
      */
     private void placeBricks(List<Brick> bricks) {
         for (Brick brick : bricks) {
@@ -68,7 +66,8 @@ public class ArkanoidBoard extends Grid<Color> {
             this.set(pos, color);
             this.set(secondPos, color);
         }
-
-
+        System.out.println(this.get(new CellPosition(4, 13)));
+        System.out.println(this.get(new CellPosition(11, 5)));
     }
+
 }
