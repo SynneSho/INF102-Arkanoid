@@ -16,8 +16,8 @@ public class ArkanoidMain {
 
     public static void main(String[] args) {
         ArkanoidBoard board = new ArkanoidBoard(20, 30);
-        Brick brick = new Brick(new CellPosition(0, 14), Color.RED);
-        ArkanoidModel model = new ArkanoidModel(board, brick);
+        board.levelOneBoard();
+        ArkanoidModel model = new ArkanoidModel(board);
         ArkanoidView view = new ArkanoidView(model);
 
         JFrame frame = new JFrame(WINDOW_TITLE);

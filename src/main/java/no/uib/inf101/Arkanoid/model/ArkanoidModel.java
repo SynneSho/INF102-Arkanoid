@@ -3,18 +3,15 @@ package no.uib.inf101.Arkanoid.model;
 import java.awt.Color;
 
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
-import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
 public class ArkanoidModel implements ViewableArkanoidModel {
 
     private ArkanoidBoard board;
-    private Brick brick;
 
-    public ArkanoidModel(ArkanoidBoard board, Brick brick) {
+    public ArkanoidModel(ArkanoidBoard board) {
         this.board = board;
-        this.brick = brick;
     }
 
     @Override
@@ -27,9 +24,9 @@ public class ArkanoidModel implements ViewableArkanoidModel {
         return board;
     }
 
-    @Override
-    public Iterable<GridCell<Color>> getTilesOnBrick() {
-        return brick;
-    }
+    // @Override
+    // public Iterable<GridCell<Color>> getTilesOnBrick() {
+    //     return brick;
+    // }
     
 }

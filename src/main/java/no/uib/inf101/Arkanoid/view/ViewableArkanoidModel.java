@@ -27,7 +27,7 @@ public interface ViewableArkanoidModel  {
      * with their values
      * @return an iterable object
      */
-    Iterable<GridCell<Color>> getTilesOnBrick();
+    // Iterable<GridCell<Color>> getTilesOnBrick();
 
      
 }

@@ -17,25 +17,31 @@ public class ArkanoidBoard extends Grid<Color> {
     public ArkanoidBoard(int rows, int cols) {
         super(rows, cols);
         this.listOfColors = new ArrayList<>(Arrays.asList(
-            Color.RED, Color.BLUE, Color.YELLOW, Color.PINK, Color.GREEN, Color.CYAN, Color.DARK_GRAY, Color.WHITE));
+            Color.RED, Color.BLUE, Color.YELLOW, Color.PINK, 
+            Color.GREEN, Color.CYAN, Color.DARK_GRAY, Color.WHITE));
     }   
 
 
     /**
      * 
      * Updates the board, placing the bricks
-     * for level 1 
+     * for level 1.
      * 
-     * @return a 
      */
     public void levelOneBoard() {
         List<Brick> listOfBricks = new ArrayList<>();
+        int colorIndex = 0;
 
-        for (int row = 1; row < 5; row++) {
-            for (int col = 2; col < this.cols() - 2; col ++) {
+        for (int row = 2; row < 10; row++) {
+            for (int col = 4; col < this.cols() - 4; col += 2) {
                 CellPosition cellPos = new CellPosition(row, col);
-                Brick brick = new Brick(cellPos, listOfColors.get(col-2));
+                Brick brick = new Brick(cellPos, listOfColors.get(colorIndex));
                 listOfBricks.add(brick);
+
+                colorIndex++;
+                if (colorIndex == listOfColors.size()) {
+                    colorIndex = 0;
+                }
             }
         }
         placeBricks(listOfBricks);
@@ -47,17 +53,22 @@ public class ArkanoidBoard extends Grid<Color> {
      * Method that places the brick on the
      * start board
      * 
-     * @param bricks
+     * @param bricks List of bricks to place on
+     *               the board
+     * @throws IndexOutOfBoundsException if the position
+     * is not in the grid
      */
     private void placeBricks(List<Brick> bricks) {
         for (Brick brick : bricks) {
             CellPosition pos = brick.getPos();
+            CellPosition secondPos = new CellPosition(pos.row(), pos.col() + 1);
             Color color = brick.getColor();
+            
 
             this.set(pos, color);
-
-            
+            this.set(secondPos, color);
         }
+
 
     }
 }

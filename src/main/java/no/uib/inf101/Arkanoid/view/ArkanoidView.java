@@ -12,7 +12,6 @@ import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.tetris.view.CellPositionToPixelConverter;
-//import no.uib.inf101.tetris.view.ColorTheme;
 
 
 public class ArkanoidView extends JPanel {
@@ -23,13 +22,11 @@ public class ArkanoidView extends JPanel {
     private Color gameColor = Color.BLACK;
 
     private ViewableArkanoidModel viewableModel;
-    //private ColorTheme colorTheme;
 
 
     public ArkanoidView(ViewableArkanoidModel viewableModel) {
         this.viewableModel = viewableModel;
-
-        //this.colorTheme = new DefaultColorTheme();
+        
         this.setBackground(Color.GRAY);
 
         /*
@@ -61,7 +58,6 @@ public class ArkanoidView extends JPanel {
          viewableModel.getDimension(), CELLMARGIN);
 
         drawCells(g2, viewableModel.getTilesOnBoard(), converter);
-        drawCells(g2, viewableModel.getTilesOnBrick(), converter);
     }
 
     private static void drawCells(Graphics2D g2, Iterable<GridCell<Color>> iterable,
