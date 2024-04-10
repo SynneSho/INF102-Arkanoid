@@ -11,17 +11,22 @@ import no.uib.inf101.grid.Grid;
 public class ArkanoidBoard extends Grid<Color> {
 
 
-    private List<Color> listOfColors;
-    private static Color defaultColor = Color.BLACK;
-
+    private static final Color defaultColor = Color.BLACK;
+    private static final List<Color> listOfColors = new ArrayList<>
+        (Arrays.asList(
+            Color.decode("#CB4154"), //Red
+            Color.decode("#50C878"), //Green
+            Color.decode("#FED85D"), //Yellow
+            Color.PINK, 
+            Color.decode("#56A0D3"), //Blue 
+            Color.decode("#8806CE"), //Purple 
+            Color.decode("#77B5FE"), //DarkBlue 
+            Color.decode("#FF9933"))); //Orange
+    
 
     public ArkanoidBoard(int rows, int cols) {
         super(rows, cols, defaultColor);
-        this.listOfColors = new ArrayList<>(Arrays.asList(
-            Color.RED, Color.BLUE, Color.YELLOW, Color.PINK, 
-            Color.GREEN, Color.CYAN, Color.DARK_GRAY, Color.WHITE));
-    }   
-
+    }
 
     /**
      * 
@@ -67,8 +72,6 @@ public class ArkanoidBoard extends Grid<Color> {
             this.set(pos, color);
             this.set(secondPos, color);
         }
-        System.out.println(this.get(new CellPosition(4, 13)));
-        System.out.println(this.get(new CellPosition(11, 5)));
     }
 
 }

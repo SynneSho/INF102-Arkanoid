@@ -10,13 +10,11 @@ public class Brick {
     private CellPosition pos;
     private Color color;
     private boolean isDestroyed; 
-    private char property;
 
     public Brick(CellPosition pos, Color color){
         this.pos = pos;
         this.color = color;
         this.isDestroyed = false;
-        this.property = '-'; 
     }
 
 
@@ -32,11 +30,6 @@ public class Brick {
 
     public void isHit() {
         this.isDestroyed = true;
-    }
-
-
-    public Brick addProperty(char property) {
-        return null; //Må implementere senere
     }
 
     public CellPosition getPos(){
