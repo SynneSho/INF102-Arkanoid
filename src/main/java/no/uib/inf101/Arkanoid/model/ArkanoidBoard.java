@@ -12,10 +12,11 @@ public class ArkanoidBoard extends Grid<Color> {
 
 
     private List<Color> listOfColors;
+    private static Color defaultColor = Color.BLACK;
 
 
     public ArkanoidBoard(int rows, int cols) {
-        super(rows, cols);
+        super(rows, cols, defaultColor);
         this.listOfColors = new ArrayList<>(Arrays.asList(
             Color.RED, Color.BLUE, Color.YELLOW, Color.PINK, 
             Color.GREEN, Color.CYAN, Color.DARK_GRAY, Color.WHITE));
