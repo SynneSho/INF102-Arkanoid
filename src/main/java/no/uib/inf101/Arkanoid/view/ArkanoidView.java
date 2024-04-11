@@ -8,6 +8,7 @@ import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
 
+import no.uib.inf101.Arkanoid.model.CellContent;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
@@ -60,17 +61,35 @@ public class ArkanoidView extends JPanel {
         drawCells(g2, viewableModel.getTilesOnBoard(), converter);
     }
 
-    private static void drawCells(Graphics2D g2, Iterable<GridCell<Color>> iterable,
+    private static void drawCells(Graphics2D g2, Iterable<GridCell<CellContent>> iterableModel,
             CellPositionToPixelConverter converter) {
-        for (GridCell<Color> cell : iterable) {
+        for (GridCell<CellContent> cell : iterableModel) {
             CellPosition pos = cell.pos();
-            Color color = cell.value();
+            CellContent content = cell.value();
+            Color color = getCellContentColor(content);
             Rectangle2D tile = converter.getBoundsForCell(pos);
         
             g2.setColor(color);
             g2.fill(tile);
         }
     } 
+
+    private static Color getCellContentColor(CellContent content) {
+        switch (content) {
+            case PLAYER_BRICK:
+                return Color.RED;
+            case BASIC_BRICK:
+                return Color.decode("#50C878"); //Green
+            case STRONG_BRICK:
+                return Color.decode("#FED85D"); //Yellow
+            case EXTRA_STRONG_BRICK:
+                return Color.PINK;
+            case EMPTY:
+            default:
+                return Color.BLACK;
+        }
+
+    }
     
     
     private static Dimension getDefaultSize(GridDimension gd) {

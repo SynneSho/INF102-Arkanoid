@@ -10,11 +10,13 @@ public class Brick {
     private CellPosition pos;
     private Color color;
     private boolean isDestroyed; 
+    private CellContent cellContent;
 
     public Brick(CellPosition pos, Color color){
         this.pos = pos;
         this.color = color;
         this.isDestroyed = false;
+        this.cellContent = CellContent.BASIC_BRICK;
     }
 
 
@@ -42,5 +44,17 @@ public class Brick {
 
     public Color getColor(){
         return this.color;
+    }
+
+    public void setColor(Color color){
+        this.color = color;
+    }
+
+    public CellContent getContent() {
+        return this.cellContent;
+    }
+
+    public void changeContent(CellContent newContent) {
+        this.cellContent = newContent;
     }
 }

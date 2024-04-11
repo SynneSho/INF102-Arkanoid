@@ -4,6 +4,8 @@ import java.awt.Color;
 
 import javax.swing.JFrame;
 
+import no.uib.inf101.Arkanoid.controller.ArkanoidController;
+import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.model.ArkanoidBoard;
 import no.uib.inf101.Arkanoid.model.ArkanoidModel;
 import no.uib.inf101.Arkanoid.model.Brick;
@@ -17,9 +19,10 @@ public class ArkanoidMain {
 
     public static void main(String[] args) {
         ArkanoidBoard board = new ArkanoidBoard(20, 30);
-        Player player = new Player();
+        Player player = new Player(20, 30);
         ArkanoidModel model = new ArkanoidModel(board, player);
         ArkanoidView view = new ArkanoidView(model);
+        new ArkanoidController(model, view);
 
         JFrame frame = new JFrame(WINDOW_TITLE);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

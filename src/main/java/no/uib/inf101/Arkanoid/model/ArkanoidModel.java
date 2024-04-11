@@ -1,39 +1,42 @@
 package no.uib.inf101.Arkanoid.model;
 
-import java.awt.Color;
 
+import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
+import no.uib.inf101.tetris.model.GameState;
 
-public class ArkanoidModel implements ViewableArkanoidModel {
+public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoidModel {
 
     private ArkanoidBoard board;
     private Player player;
+    private GameState gameState;
 
     public ArkanoidModel(ArkanoidBoard board, Player player) {
         this.board = board;
         this.player = player;
-        setStartPos(player);
+        this.gameState = GameState.ACTIVE_GAME;
     }
 
-    private void setStartPos(Player player) {
-        int row = board.rows() - 2;
-        int col = board.cols() / 2;
-        player.setPos(new CellPosition(row, col));
 
-        placePlayer(player);
-    }
+    @Override
+    public boolean movePlayer(int move) {
+        int newCol = player.getPos().col() + move;
+        int row = player.getPos().row();
+        int controllCol = player.getPos().col() + player.getSize()-1;
+        CellPosition controllPos = new CellPosition(row, controllCol);
+        CellPosition newPos = new CellPosition(row, newCol);
 
-    private void placePlayer(Player player) {
-        for (int i=0; i<player.getSize(); i++) {
-            int row = player.getPos().row();
-            int col = player.getPos().col() + i;
-            board.set(new CellPosition(row, col), player.getColor());
+        if (board.positionIsOnGrid(newPos) & board.positionIsOnGrid(controllPos)) {
+            player.setPos(newPos);
+            board.set(newPos, player.getContent());
+            
+            return true;
         }
-    }
- 
+        return false;
+    } 
 
 
     @Override
@@ -42,13 +45,21 @@ public class ArkanoidModel implements ViewableArkanoidModel {
     }
 
     @Override
-    public Iterable<GridCell<Color>> getTilesOnBoard() {
+    public Iterable<GridCell<CellContent>> getTilesOnBoard() {
         return board;
     }
 
-    // @Override
-    // public Iterable<GridCell<Color>> getTilesOnBrick() {
-    //     return brick;
-    // }
+    @Override
+    public int moveRate() {
+        return 1000;
+    }
+
+    //Implement what will happen each clockTick.
+    @Override
+    public void clockTick() {
+
+    }
+
+    
     
 }

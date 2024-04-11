@@ -2,6 +2,7 @@ package no.uib.inf101.Arkanoid.view;
 
 import java.awt.Color;
 
+import no.uib.inf101.Arkanoid.model.CellContent;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
@@ -19,7 +20,7 @@ public interface ViewableArkanoidModel  {
      * with their values
      * @return an iterable object
      */
-    Iterable<GridCell<Color>> getTilesOnBoard();
+    Iterable<GridCell<CellContent>> getTilesOnBoard();
 
 
     /**

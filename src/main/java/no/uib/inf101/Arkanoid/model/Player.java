@@ -9,20 +9,29 @@ public class Player {
     CellPosition pos;
     int size;
     Color color;
-    char property;
+    CellContent content;
+
     
 
-    public Player() {
+    public Player(int boardRows, int boardCols) {
         this.size = 3;
         this.color = Color.decode("#CE2029");
-        this.property = '-';
+        this.content = CellContent.PLAYER_BRICK;
+        initializePlayer(boardRows, boardCols);
+    }
+
+    private void initializePlayer(int boardRows, int boardCols) {
+        this.pos = new CellPosition
+            (boardRows - 2, (boardCols / 2) - (this.size / 2));
     }
 
 
-    public Brick addProperty(char property) {
-        return null; //Må implementere senere
-    }
-
+    /**
+     * 
+     * @return returns an object CellPosition
+     *         that contains the position(row, col)
+     *         of the player
+     */
     public CellPosition getPos() {
         return this.pos;
     }
@@ -39,11 +48,7 @@ public class Player {
         this.size += num;
     }
 
-    public Color getColor() {
-        return this.color;
-    }
-
-    public void changeColor(Color color) {
-        this.color = color;
+    public CellContent getContent() {
+        return this.content;
     }
 }
