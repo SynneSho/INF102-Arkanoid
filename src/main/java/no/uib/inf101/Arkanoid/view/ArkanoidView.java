@@ -20,7 +20,7 @@ public class ArkanoidView extends JPanel {
     private static final int OUTERMARGIN = 5;
     private static final int CELLMARGIN = 1;
     public static final int PREFEREDSIZE = 30;
-    private Color gameColor = Color.BLACK;
+    private Color backgroundColor = Color.DARK_GRAY;
 
     private ViewableArkanoidModel viewableModel;
 
@@ -28,7 +28,7 @@ public class ArkanoidView extends JPanel {
     public ArkanoidView(ViewableArkanoidModel viewableModel) {
         this.viewableModel = viewableModel;
         
-        this.setBackground(Color.GRAY);
+        this.setBackground(backgroundColor);
 
         /*
         Set's ArkanoidView in focus, meaning
@@ -52,7 +52,7 @@ public class ArkanoidView extends JPanel {
             OUTERMARGIN,
             this.getWidth() - OUTERMARGIN * 2,
             this.getHeight() - OUTERMARGIN * 2);
-        g2.setColor(gameColor);
+        g2.setColor(backgroundColor);
         g2.fill(box);
 
         CellPositionToPixelConverter converter = new CellPositionToPixelConverter(box,

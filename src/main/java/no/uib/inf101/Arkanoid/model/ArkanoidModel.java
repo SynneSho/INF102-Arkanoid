@@ -1,5 +1,6 @@
 package no.uib.inf101.Arkanoid.model;
 
+import java.util.Iterator;
 
 import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
@@ -18,6 +19,24 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.board = board;
         this.player = player;
         this.gameState = GameState.ACTIVE_GAME;
+        activatePlayer();
+        levelOneBricks();
+    }
+
+    private void activatePlayer() {
+        int size = player.getSize();
+        int playersRow = player.getPos().row();
+        int playersCol = player.getPos().col();
+        for (int i = 0; i < size; i++) {
+            CellPosition pos = new CellPosition(playersRow, playersCol + i);
+            board.set(pos, player.content);
+        }
+    }
+
+    private void levelOneBricks() {
+        int startRow = 3;
+        for (GridCell<CellContent> cell : board) {
+            //logikk for å plassere brikkene
     }
 
 
@@ -60,6 +79,4 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
     }
 
-    
-    
 }

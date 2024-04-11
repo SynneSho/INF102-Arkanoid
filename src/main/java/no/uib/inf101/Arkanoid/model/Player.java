@@ -17,10 +17,10 @@ public class Player {
         this.size = 3;
         this.color = Color.decode("#CE2029");
         this.content = CellContent.PLAYER_BRICK;
-        initializePlayer(boardRows, boardCols);
+        positionPlayer(boardRows, boardCols);
     }
 
-    private void initializePlayer(int boardRows, int boardCols) {
+    private void positionPlayer(int boardRows, int boardCols) {
         this.pos = new CellPosition
             (boardRows - 2, (boardCols / 2) - (this.size / 2));
     }
