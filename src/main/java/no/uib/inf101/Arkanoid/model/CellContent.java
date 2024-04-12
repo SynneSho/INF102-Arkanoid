@@ -22,11 +22,17 @@ public enum CellContent {
     STRONG_BRICK(20),
 
     /**
+     * Represents a brick that need 
+     * two extra hits to be destroyed
+     */
+    STRONGER_BRICK(30),
+
+    /**
      * Represents a brick that
-     * needs 2 extra hits to be
+     * needs 3 extra hits to be
      * destroyed
      */
-    EXTRA_STRONG_BRICK(30),
+    EXTRA_STRONG_BRICK(40),
 
     /**
      * Represents the player's brick

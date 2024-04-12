@@ -27,35 +27,11 @@ public class ArkanoidBoard extends Grid<CellContent> {
         super(rows, cols, CellContent.EMPTY);
     }
 
-    /**
-     * 
-     * Updates the board, placing the bricks
-     * for level 1.
-     * 
-     */
-    // public void initializeLevelOne() {
-    //     List<Brick> listOfBricks = new ArrayList<>();
-    //     int colorIndex = 0;
 
-    //     for (int row = 2; row < 10; row++) {
-    //         for (int col = 4; col < this.cols() - 5; col += 2) {
-    //             CellPosition cellPos = new CellPosition(row, col);
-    //             Brick brick = new Brick(cellPos, listOfColors.get(colorIndex));
-    //             listOfBricks.add(brick);
-
-    //             colorIndex++;
-    //             if (colorIndex == listOfColors.size()) {
-    //                 colorIndex = 0;
-    //             }
-    //         }
-    //     }
-    //     placeBricks(listOfBricks);
-
-    // }
 
     /**
      * Method that places the brick on the
-     * start board
+     * board
      * 
      * @param bricks List of bricks to place on
      *               the board

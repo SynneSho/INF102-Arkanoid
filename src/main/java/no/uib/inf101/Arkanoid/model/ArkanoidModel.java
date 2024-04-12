@@ -19,11 +19,11 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.board = board;
         this.player = player;
         this.gameState = GameState.ACTIVE_GAME;
-        activatePlayer();
+        initializePlayer();
         levelOneBricks();
     }
 
-    private void activatePlayer() {
+    private void initializePlayer() {
         int size = player.getSize();
         int playersRow = player.getPos().row();
         int playersCol = player.getPos().col();
@@ -34,28 +34,58 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
 
     private void levelOneBricks() {
-        int startRow = 3;
+        int limitLeftCol = 4;
+        int limitRightCol = 25;
         for (GridCell<CellContent> cell : board) {
-            //logikk for å plassere brikkene
+            if (cell.pos().col() >= limitLeftCol & cell.pos().col() <= limitRightCol) {
+                if (cell.pos().row() == 2 || cell.pos().row() == 3) {
+                    board.set(cell.pos(), CellContent.BASIC_BRICK);
+                }
+                else if (cell.pos().row() == 4 || cell.pos().row() == 5) {
+                    board.set(cell.pos(), CellContent.STRONG_BRICK);
+                }
+                else if (cell.pos().row() == 6 || cell.pos().row() == 7) {
+                    board.set(cell.pos(), CellContent.STRONGER_BRICK);
+                }
+                else if (cell.pos().row() == 8 || cell.pos().row() == 9) {
+                    board.set(cell.pos(), CellContent.EXTRA_STRONG_BRICK);
+                }
+            }
+        }
     }
 
 
     @Override
-    public boolean movePlayer(int move) {
-        int newCol = player.getPos().col() + move;
-        int row = player.getPos().row();
-        int controllCol = player.getPos().col() + player.getSize()-1;
-        CellPosition controllPos = new CellPosition(row, controllCol);
-        CellPosition newPos = new CellPosition(row, newCol);
+    public void movePlayer(int move) {
+        int newCol = player.pos.col() + move;
+        int row = player.pos.row();
 
-        if (board.positionIsOnGrid(newPos) & board.positionIsOnGrid(controllPos)) {
-            player.setPos(newPos);
-            board.set(newPos, player.getContent());
-            
-            return true;
+         if (legalMove(row, newCol)) {
+            removeOldPlayer(player.size);
+            player.pos = new CellPosition(row, newCol);
+            initializePlayer();
         }
-        return false;
-    } 
+    }
+    
+    private boolean legalMove(int row, int col) {
+        for (int i = 0; i < player.size; i++) {
+            CellPosition controllPos = new CellPosition(row, col + i);
+            if (!board.positionIsOnGrid(controllPos)) {
+                return false;
+            }
+        }
+
+        return true;  
+    }  
+
+        private void removeOldPlayer(int num) {
+            for (int i = 0; i < num; i++) {
+                CellPosition pos = new CellPosition(player.pos.row(), player.pos.col() + i);
+                board.set(pos, CellContent.EMPTY);
+            }
+
+        } 
+        
 
 
     @Override

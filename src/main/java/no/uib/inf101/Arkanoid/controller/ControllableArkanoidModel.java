@@ -12,7 +12,7 @@ public interface ControllableArkanoidModel {
      * @return true if the move is possible, false
      *         otherwise.
      */
-    boolean movePlayer(int move);
+    void movePlayer(int move);
 
 
     /**

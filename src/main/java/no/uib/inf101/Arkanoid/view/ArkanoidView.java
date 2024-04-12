@@ -20,7 +20,7 @@ public class ArkanoidView extends JPanel {
     private static final int OUTERMARGIN = 5;
     private static final int CELLMARGIN = 1;
     public static final int PREFEREDSIZE = 30;
-    private Color backgroundColor = Color.DARK_GRAY;
+    private Color backgroundColor = Color.BLACK;
 
     private ViewableArkanoidModel viewableModel;
 
@@ -82,6 +82,8 @@ public class ArkanoidView extends JPanel {
                 return Color.decode("#50C878"); //Green
             case STRONG_BRICK:
                 return Color.decode("#FED85D"); //Yellow
+            case STRONGER_BRICK:
+                return Color.decode("#56A0D3"); //Blue
             case EXTRA_STRONG_BRICK:
                 return Color.PINK;
             case EMPTY:

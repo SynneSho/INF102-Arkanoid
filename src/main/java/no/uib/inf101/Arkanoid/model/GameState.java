@@ -14,5 +14,11 @@ public enum GameState {
      * of the boardgame
      */
     GAME_OVER,
+
+
+    /**
+     * Runs level one board
+     */
+    LEVEL_1;
     
 }
