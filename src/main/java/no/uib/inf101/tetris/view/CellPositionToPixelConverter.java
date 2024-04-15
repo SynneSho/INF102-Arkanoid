@@ -1,5 +1,6 @@
 package no.uib.inf101.tetris.view;
 
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 
 import no.uib.inf101.grid.CellPosition;
@@ -23,6 +24,10 @@ public class CellPositionToPixelConverter {
         double cellX = box.getX() + margin + (cellW + margin) * cellPosition.col();
         double cellY = box.getY() + margin + (cellH + margin) * cellPosition.row();
         return new Rectangle2D.Double(cellX, cellY, cellW, cellH);
+    }
+
+    public Ellipse2D getBoundsForEllipse(CellPosition pos) {
+        return new Ellipse2D.Double(5, 5, 15, 15);
     }
 
 }

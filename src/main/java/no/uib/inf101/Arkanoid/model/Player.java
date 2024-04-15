@@ -1,54 +1,55 @@
 package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.Iterator;
 
 import no.uib.inf101.grid.CellPosition;
+import no.uib.inf101.grid.GridCell;
 
-public class Player {
+public class Player implements Iterable<GridCell<CellContent>> {
 
     CellPosition pos;
     int size;
     Color color;
     CellContent content;
+    ArkanoidBoard board;
 
     
 
-    public Player(int boardRows, int boardCols) {
+    public Player(ArkanoidBoard board) {
+
         this.size = 3;
         this.color = Color.decode("#CE2029");
         this.content = CellContent.PLAYER_BRICK;
-        positionPlayer(boardRows, boardCols);
+        this.board = board;
+        StartPos();
     }
 
-    private void positionPlayer(int boardRows, int boardCols) {
+    private void StartPos() {
+        int rows = board.rows();
+        int cols = board.cols();
         this.pos = new CellPosition
-            (boardRows - 2, (boardCols / 2) - (this.size / 2));
+            (rows - 2, (cols / 2) - (this.size / 2));
+
+        placePlayer();
     }
 
-
-    /**
-     * 
-     * @return returns an object CellPosition
-     *         that contains the position(row, col)
-     *         of the player
-     */
-    public CellPosition getPos() {
-        return this.pos;
+    protected void placePlayer() {
+        for (int i = 0; i < this.size; i++) {
+            CellPosition newPos = new CellPosition(pos.row(), pos.col() + i);
+            board.set(newPos, content);
+        }
     }
 
-    public void setPos(CellPosition pos) {
-        this.pos = pos;
+    public Iterator<GridCell<CellContent>> iterator() {
+        ArrayList<GridCell<CellContent>> list = new ArrayList<>();
+        int row = this.pos.row();
+        int col = this.pos.col();
+        for (int i = 0; i < this.size; i++) {
+            list.add(new GridCell<CellContent>(new CellPosition(row, col + i), this.content));
+        }
+        return list.iterator();
     }
 
-    public int getSize() {
-        return this.size;
-    }
-
-    public void changeSize(int num) {
-        this.size += num;
-    }
-
-    public CellContent getContent() {
-        return this.content;
-    }
 }

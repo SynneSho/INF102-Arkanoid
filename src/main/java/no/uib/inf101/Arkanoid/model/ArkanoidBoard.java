@@ -7,6 +7,7 @@ import java.util.List;
 
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;
+import no.uib.inf101.grid.GridCell;
 
 public class ArkanoidBoard extends Grid<CellContent> {
 
@@ -27,23 +28,5 @@ public class ArkanoidBoard extends Grid<CellContent> {
         super(rows, cols, CellContent.EMPTY);
     }
 
-
-
-    /**
-     * Method that places the brick on the
-     * board
-     * 
-     * @param bricks List of bricks to place on
-     *               the board
-     */
-    private void placeBricks(List<Brick> bricks) {
-        for (Brick brick : bricks) {
-            CellPosition pos = brick.getPos();
-            CellPosition secondPos = new CellPosition(pos.row(), pos.col() + 1);
-
-            this.set(pos, brick.getContent());
-            this.set(secondPos, brick.getContent());
-        }
-    }
 
 }

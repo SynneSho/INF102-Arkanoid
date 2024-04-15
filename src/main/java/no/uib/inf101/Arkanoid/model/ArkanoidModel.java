@@ -19,20 +19,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.board = board;
         this.player = player;
         this.gameState = GameState.ACTIVE_GAME;
-        initializePlayer();
         levelOneBricks();
     }
-
-    private void initializePlayer() {
-        int size = player.getSize();
-        int playersRow = player.getPos().row();
-        int playersCol = player.getPos().col();
-        for (int i = 0; i < size; i++) {
-            CellPosition pos = new CellPosition(playersRow, playersCol + i);
-            board.set(pos, player.content);
-        }
-    }
-
+    
     private void levelOneBricks() {
         int limitLeftCol = 4;
         int limitRightCol = 25;
@@ -53,20 +42,22 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             }
         }
     }
-
-
+    
+    
     @Override
     public void movePlayer(int move) {
         int newCol = player.pos.col() + move;
         int row = player.pos.row();
-
-         if (legalMove(row, newCol)) {
+        
+        if (legalMove(row, newCol)) {
             removeOldPlayer(player.size);
             player.pos = new CellPosition(row, newCol);
-            initializePlayer();
+            player.placePlayer();
         }
     }
+
     
+
     private boolean legalMove(int row, int col) {
         for (int i = 0; i < player.size; i++) {
             CellPosition controllPos = new CellPosition(row, col + i);

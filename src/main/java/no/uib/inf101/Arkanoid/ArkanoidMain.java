@@ -19,7 +19,7 @@ public class ArkanoidMain {
 
     public static void main(String[] args) {
         ArkanoidBoard board = new ArkanoidBoard(20, 30);
-        Player player = new Player(20, 30);
+        Player player = new Player(board);
         ArkanoidModel model = new ArkanoidModel(board, player);
         ArkanoidView view = new ArkanoidView(model);
         new ArkanoidController(model, view);
