@@ -1,87 +1,60 @@
 package no.uib.inf101.Arkanoid.model;
 
-import java.util.Iterator;
 
 import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
-import no.uib.inf101.tetris.model.GameState;
 
 public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoidModel {
 
     private ArkanoidBoard board;
     private Player player;
+    private Ball ball;
     private GameState gameState;
+    private int gameRate;
 
-    public ArkanoidModel(ArkanoidBoard board, Player player) {
+    public ArkanoidModel(ArkanoidBoard board, Player player, Ball ball) {
         this.board = board;
         this.player = player;
-        this.gameState = GameState.ACTIVE_GAME;
-        levelOneBricks();
+        this.ball = ball;
+        this.gameState = GameState.PAUSE;
+        this.gameRate = 0;
+        board.levelOneBricks();
+        this.player.startPos(board);
+        board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
     }
-    
-    private void levelOneBricks() {
-        int limitLeftCol = 4;
-        int limitRightCol = 25;
-        for (GridCell<CellContent> cell : board) {
-            if (cell.pos().col() >= limitLeftCol & cell.pos().col() <= limitRightCol) {
-                if (cell.pos().row() == 2 || cell.pos().row() == 3) {
-                    board.set(cell.pos(), CellContent.BASIC_BRICK);
-                }
-                else if (cell.pos().row() == 4 || cell.pos().row() == 5) {
-                    board.set(cell.pos(), CellContent.STRONG_BRICK);
-                }
-                else if (cell.pos().row() == 6 || cell.pos().row() == 7) {
-                    board.set(cell.pos(), CellContent.STRONGER_BRICK);
-                }
-                else if (cell.pos().row() == 8 || cell.pos().row() == 9) {
-                    board.set(cell.pos(), CellContent.EXTRA_STRONG_BRICK);
-                }
-            }
-        }
-    }
-    
-    
+
     @Override
     public void movePlayer(int move) {
-        int newCol = player.pos.col() + move;
-        int row = player.pos.row();
-        
-        if (legalMove(row, newCol)) {
-            removeOldPlayer(player.size);
-            player.pos = new CellPosition(row, newCol);
-            player.placePlayer();
+        Player testPlayer = this.player.shiftedBy(move);
+        if (legalMove(testPlayer)) {
+            board.setValueOnCells(player.getPos(), player.getSize(), CellContent.EMPTY);
+            this.player = testPlayer;
+            board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
         }
     }
 
-    
 
-    private boolean legalMove(int row, int col) {
-        for (int i = 0; i < player.size; i++) {
-            CellPosition controllPos = new CellPosition(row, col + i);
-            if (!board.positionIsOnGrid(controllPos)) {
+    private boolean legalMove(Player player) {
+        for (GridCell<CellContent> cell : player) {
+            if (!board.positionIsOnGrid(cell.pos())) {
                 return false;
             }
         }
-
-        return true;  
-    }  
-
-        private void removeOldPlayer(int num) {
-            for (int i = 0; i < num; i++) {
-                CellPosition pos = new CellPosition(player.pos.row(), player.pos.col() + i);
-                board.set(pos, CellContent.EMPTY);
-            }
-
-        } 
-        
-
+        return true;
+    }
+    
 
     @Override
     public GridDimension getDimension() {
         return board;
+    }
+
+    @Override
+    public Ball getBall() {
+        return this.ball;
     }
 
     @Override
@@ -90,14 +63,66 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
 
     @Override
-    public int moveRate() {
-        return 1000;
-    }
-
-    //Implement what will happen each clockTick.
-    @Override
     public void clockTick() {
-
+        if (gameState == GameState.ACTIVE_GAME) {
+            this.ball.moveBall();
+        }
     }
 
+
+
+        //     while (true) {
+        //         this.ball.moveBall();
+        //         try {
+        //             Thread.sleep(gameRate);
+        //         } catch (InterruptedException e) {
+        //             Thread.currentThread().interrupt();
+        //         }
+        //     }
+        // }
+
+    @Override
+    public void setGameRate(int rate) {
+        this.gameRate += rate;
+    }
+
+
+    @Override
+    public GameState getGameState() {
+        return this.gameState;
+    }
+
+    @Override
+    public void setGameState(GameState state) {
+        this.gameState = state;
+    }
+
+
+    @Override
+    public int moveRate() {
+        return gameRate;
+    }
 }
+
+    
+    // @Override
+    // public int moveRate() {
+    //     return 1000;
+    // }
+
+
+
+    // @Override
+    // public void clockTick() {
+    //     this.ball.moveBall();
+    //     if(ball.collides()){
+    //         this.ball.reverseVelocity();
+    //         this.brick.removeAffectedBrick();
+    //         updateScore();
+    //     }
+
+    //     this.clockTick();
+    //     this.repaint();
+
+    // }
+

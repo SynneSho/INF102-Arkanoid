@@ -1,5 +1,7 @@
 package no.uib.inf101.Arkanoid.controller;
 
+import no.uib.inf101.Arkanoid.model.GameState;
+
 public interface ControllableArkanoidModel {
 
 
@@ -13,6 +15,12 @@ public interface ControllableArkanoidModel {
      *         otherwise.
      */
     void movePlayer(int move);
+
+    void setGameRate(int rate);
+
+    GameState getGameState();
+
+    void setGameState(GameState state);
 
 
     /**

@@ -19,6 +19,8 @@ public enum GameState {
     /**
      * Runs level one board
      */
-    LEVEL_1;
+    LEVEL_1,
     
+    
+    PAUSE;
 }

@@ -1,6 +1,5 @@
 package no.uib.inf101.Arkanoid.model;
 
-import java.awt.Color;
 
 public enum CellContent {
     /**

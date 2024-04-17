@@ -1,7 +1,7 @@
 package no.uib.inf101.Arkanoid.view;
 
-import java.awt.Color;
 
+import no.uib.inf101.Arkanoid.model.Ball;
 import no.uib.inf101.Arkanoid.model.CellContent;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
@@ -22,6 +22,14 @@ public interface ViewableArkanoidModel  {
      */
     Iterable<GridCell<CellContent>> getTilesOnBoard();
 
+    /**
+     * Returns the ball of the viewableModel
+     * 
+     * @return an object Ball
+     */
+    Ball getBall();
+
+
 
     /**
      * An object that returns all positions on the brick 
@@ -29,6 +37,8 @@ public interface ViewableArkanoidModel  {
      * @return an iterable object
      */
     // Iterable<GridCell<Color>> getTilesOnBrick();
+
+    //int clockTick();
 
      
 }

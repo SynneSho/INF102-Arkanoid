@@ -12,7 +12,7 @@ public interface ViewableTetrisModel {
      * @return  an object of type GridDimension
      */
     GridDimension getDimension();
-
+    
     /**
      * An object that when iterated over returns all positions
      * and corresponding vales

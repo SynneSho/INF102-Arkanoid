@@ -10,6 +10,7 @@ import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
 
+
 import no.uib.inf101.Arkanoid.model.CellContent;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
@@ -23,7 +24,7 @@ public class ArkanoidView extends JPanel {
     private static final int CELLMARGIN = 1;
     public static final int PREFEREDSIZE = 30;
     public static final int BALL_SIZE = 15;
-    private Color backgroundColor = Color.BLACK;
+    private Color backgroundColor = Color.DARK_GRAY;
 
     private ViewableArkanoidModel viewableModel;
 
@@ -69,7 +70,7 @@ public class ArkanoidView extends JPanel {
          viewableModel.getDimension(), CELLMARGIN);
 
         drawCells(g2, viewableModel.getTilesOnBoard(), converter);
-        drawBall(g2);
+        drawBall(g2, viewableModel);
     }
 
     private static void drawCells(Graphics2D g2, Iterable<GridCell<CellContent>> iterableModel,
@@ -79,14 +80,20 @@ public class ArkanoidView extends JPanel {
             CellContent content = cell.value();
             Color color = getCellContentColor(content);
             Rectangle2D tile = converter.getBoundsForCell(pos);
+            if (cell.value() == CellContent.PLAYER_BRICK) {
+                System.out.println(cell.value());
+            }
         
             g2.setColor(color);
             g2.fill(tile);
         }
     } 
 
-    private static void drawBall(Graphics2D g2) {
-        Ellipse2D ball = new Ellipse2D.Double(1,1, BALL_SIZE, BALL_SIZE);
+    private static void drawBall(Graphics2D g2, ViewableArkanoidModel model) {
+        Double x = model.getBall().getXPos();
+        Double y = model.getBall().getYPos();
+        
+        Ellipse2D ball = new Ellipse2D.Double(x,y, BALL_SIZE, BALL_SIZE);
 
 
         g2.setColor(Color.ORANGE);
@@ -98,24 +105,28 @@ public class ArkanoidView extends JPanel {
     private static Color getCellContentColor(CellContent content) {
         switch (content) {
             case PLAYER_BRICK:
-                return Color.RED;
+                return Color.decode("#DC143C"); //Red
             case BASIC_BRICK:
-                return Color.decode("#50C878"); //Green
+                return Color.decode("#3CB371"); //Green
             case STRONG_BRICK:
                 return Color.decode("#FED85D"); //Yellow
             case STRONGER_BRICK:
-                return Color.decode("#56A0D3"); //Blue
+                return Color.decode("#1E90FF"); //Blue
             case EXTRA_STRONG_BRICK:
-                return Color.PINK;
+                return Color.decode("#FF69B4"); //Pink
             case EMPTY:
             default:
                 return Color.BLACK;
         }
 
     }
+
+    public void update() {
+        this.repaint();
+    }
     
     
-    private static Dimension getDefaultSize(GridDimension gd) {
+    public static Dimension getDefaultSize(GridDimension gd) {
         int width = (int) (PREFEREDSIZE * gd.cols() + CELLMARGIN * (gd.cols() + 1) + 2 * OUTERMARGIN);
         int height = (int) (PREFEREDSIZE * gd.rows() + CELLMARGIN * (gd.cols() + 1) + 2 * OUTERMARGIN);
         return new Dimension(width, height);

@@ -1,46 +1,54 @@
 package no.uib.inf101.Arkanoid.model;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Iterator;
 
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
+import no.uib.inf101.grid.GridDimension;
 
 public class Player implements Iterable<GridCell<CellContent>> {
 
-    CellPosition pos;
-    int size;
-    Color color;
-    CellContent content;
-    ArkanoidBoard board;
-
+    private CellPosition pos;
+    private int size;
+    private final CellContent content;
     
-
-    public Player(ArkanoidBoard board) {
-
+    public Player() {
+        this.pos = new CellPosition(0, 0);
         this.size = 3;
-        this.color = Color.decode("#CE2029");
+        this.content = CellContent.PLAYER_BRICK; 
+    }
+
+    private Player(int size, CellPosition pos) {
+        this.size = size;
+        this.pos = pos;
         this.content = CellContent.PLAYER_BRICK;
-        this.board = board;
-        StartPos();
     }
 
-    private void StartPos() {
-        int rows = board.rows();
-        int cols = board.cols();
-        this.pos = new CellPosition
-            (rows - 2, (cols / 2) - (this.size / 2));
 
-        placePlayer();
+    public Player shiftedBy(int move) {
+        CellPosition newPos = new CellPosition(this.pos.row(), this.pos.col() + move);
+        return new Player(this.size, newPos);
     }
 
-    protected void placePlayer() {
-        for (int i = 0; i < this.size; i++) {
-            CellPosition newPos = new CellPosition(pos.row(), pos.col() + i);
-            board.set(newPos, content);
-        }
+    public void startPos(GridDimension gd) {
+        int newRow = gd.rows() - 2;
+        int newCol = (gd.cols() / 2) - (this.size / 2);
+        this.pos = new CellPosition(newRow, newCol);
     }
+
+    public CellPosition getPos() {
+        return this.pos;
+    }
+
+    public CellContent getContent() {
+        return this.content;
+    }
+
+    public int getSize() {
+        return this.size;
+    }
+
 
     public Iterator<GridCell<CellContent>> iterator() {
         ArrayList<GridCell<CellContent>> list = new ArrayList<>();
