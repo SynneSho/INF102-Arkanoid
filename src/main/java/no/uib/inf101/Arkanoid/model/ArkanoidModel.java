@@ -3,9 +3,13 @@ package no.uib.inf101.Arkanoid.model;
 
 import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
-import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
+
+import javax.swing.Timer;
+import java.awt.event.ActionListener;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
 
 public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoidModel {
 
@@ -14,16 +18,30 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     private Ball ball;
     private GameState gameState;
     private int gameRate;
+    private Timer timer;
 
     public ArkanoidModel(ArkanoidBoard board, Player player, Ball ball) {
         this.board = board;
         this.player = player;
         this.ball = ball;
-        this.gameState = GameState.PAUSE;
-        this.gameRate = 0;
+        this.gameState = GameState.ACTIVE_GAME;
+        this.gameRate = 16;
         board.levelOneBricks();
         this.player.startPos(board);
         board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
+
+        timer = new Timer(gameRate, e -> clockTick());
+        timer.start();
+        
+        // new ActionListener() {
+        //     @Override
+        //     public void actionPerformed(ActionEvent e) {
+        //         clockTick();
+        //     }
+            
+        // });
+
+        // timer.start();
     }
 
     @Override
@@ -64,22 +82,13 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
     @Override
     public void clockTick() {
+        Dimension dim = getDefaultSize(board.rows(), board.cols());
+        Double height = dim.getHeight();
+        Double width = dim.getWidth();
         if (gameState == GameState.ACTIVE_GAME) {
-            this.ball.moveBall();
+            ball.moveBall(width, height);
         }
     }
-
-
-
-        //     while (true) {
-        //         this.ball.moveBall();
-        //         try {
-        //             Thread.sleep(gameRate);
-        //         } catch (InterruptedException e) {
-        //             Thread.currentThread().interrupt();
-        //         }
-        //     }
-        // }
 
     @Override
     public void setGameRate(int rate) {
@@ -101,6 +110,13 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     @Override
     public int moveRate() {
         return gameRate;
+    }
+
+
+    public static Dimension getDefaultSize(int rows, int cols) {
+        int width = (int) (30 * cols + 1 * (cols + 1) + 2 * 5);
+        int height = (int) (30 * rows + 1 * (cols + 1) + 2 * 5);
+        return new Dimension(width, height);
     }
 }
 

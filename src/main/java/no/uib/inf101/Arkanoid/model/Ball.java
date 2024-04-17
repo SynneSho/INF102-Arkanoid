@@ -2,73 +2,72 @@ package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Color;
 
+import no.uib.inf101.grid.CellPosition;
+
 public class Ball {
 
     private Color color;
-    int xVelocity;
-    int yVelocity;
-    Double xPos;
-    Double yPos;
+    Double xDirection;
+    Double yDirection;
+    Double x;
+    Double y;
 
     public Ball() {
         this.color = Color.ORANGE;
-        this.xVelocity = -1;
-        this.yVelocity = -1;
-        this.xPos = 480.0;
-        this.yPos = 555.0;
+        this.xDirection = -4.0;
+        this.yDirection = -4.0;
+        this.x = 480.0;
+        this.y = 555.0;
     }
 
 
     //Kopiert fra chatGPT
-    public void moveBall() {
-        int screenWidth = 925;
-        int screenHeight = 625;
+    public void moveBall(Double boardWidth, Double boardHeight) {
         // Oppdaterer ballens posisjon basert på dens hastighet
-        this.xPos += xVelocity;
-        this.yPos += yVelocity;
+        this.x += xDirection;
+        this.y += yDirection;
     
         // Sjekk om ballen treffer noen av veggene og endre retning om nødvendig
-        if (xPos <= 0 || xPos >= screenWidth) {
-            xVelocity = -xVelocity; // Endre retning på x-aksen
-            xPos = Math.max(0, Math.min(xPos, screenWidth)); // Begrense xPos innenfor skjermen
+        if (x <= 0 || x >= boardWidth) {
+            xDirection = -xDirection; // Endre retning på x-aksen
+            x = Math.max(0, Math.min(x, boardWidth)); // Begrense x innenfor skjermen
         }
-        if (yPos <= 0 || yPos >= screenHeight) {
-            yVelocity = -yVelocity; // Endre retning på y-aksen
-            yPos = Math.max(0, Math.min(yPos, screenHeight)); // Begrense yPos innenfor skjermen
+        if (y <= 0 || y >= boardHeight) {
+            yDirection = -yDirection; // Endre retning på y-aksen
+            y = Math.max(0, Math.min(y, boardHeight)); // Begrense y innenfor skjermen
         }
     }
+
+    public Double getxVelocity() {
+        return xDirection;
+    }
+
+    public void setxVelocity(Double xDirection) {
+        this.xDirection = xDirection;
+    }
+
+    public Double getyVelocity() {
+        return yDirection;
+    }
+
+    public void setyVelocity(Double yDirection) {
+        this.yDirection = yDirection;
+    }
+
+    public Double getXPos() {
+        return this.x;
+    }
+
+    public Double getYPos() {
+        return this.y;
+    }
     
+    public void reverseVelocity(){
+        this.xDirection *= (-1);
+        this.yDirection *= (-1);
+    }   
 
     public Color getColor() {
         return this.color;
     }
-
-    public int getxVelocity() {
-        return xVelocity;
-    }
-
-    public void setxVelocity(int xVelocity) {
-        this.xVelocity = xVelocity;
-    }
-
-    public int getyVelocity() {
-        return yVelocity;
-    }
-
-    public void setyVelocity(int yVelocity) {
-        this.yVelocity = yVelocity;
-    }
-
-    public Double getXPos() {
-        return this.xPos;
-    }
-
-    public Double getYPos() {
-        return this.yPos;
-    }
-    
-    public void reverseVelocity(){
-        this.xVelocity *= (-1);
-        this.yVelocity *= (-1);
-    }   
 }

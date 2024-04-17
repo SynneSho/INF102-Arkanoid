@@ -9,7 +9,7 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
-
+import javax.swing.Timer;
 
 import no.uib.inf101.Arkanoid.model.CellContent;
 import no.uib.inf101.grid.CellPosition;
@@ -27,10 +27,14 @@ public class ArkanoidView extends JPanel {
     private Color backgroundColor = Color.DARK_GRAY;
 
     private ViewableArkanoidModel viewableModel;
+    private Dimension defaultSize;
+
+    private Timer timer;
 
 
     public ArkanoidView(ViewableArkanoidModel viewableModel) {
         this.viewableModel = viewableModel;
+        this.defaultSize = getDefaultSize(viewableModel.getDimension());
         
         this.setBackground(backgroundColor);
 
@@ -39,7 +43,10 @@ public class ArkanoidView extends JPanel {
         the component reacts to events (Ex. from keyboard)
         */
         this.setFocusable(true);
-        this.setPreferredSize(getDefaultSize(viewableModel.getDimension()));
+        this.setPreferredSize(defaultSize);
+
+        timer = new Timer(16, e -> repaint());
+        timer.start();
     }
 
     @Override
@@ -80,9 +87,6 @@ public class ArkanoidView extends JPanel {
             CellContent content = cell.value();
             Color color = getCellContentColor(content);
             Rectangle2D tile = converter.getBoundsForCell(pos);
-            if (cell.value() == CellContent.PLAYER_BRICK) {
-                System.out.println(cell.value());
-            }
         
             g2.setColor(color);
             g2.fill(tile);
@@ -96,7 +100,7 @@ public class ArkanoidView extends JPanel {
         Ellipse2D ball = new Ellipse2D.Double(x,y, BALL_SIZE, BALL_SIZE);
 
 
-        g2.setColor(Color.ORANGE);
+        g2.setColor(model.getBall().getColor());
         g2.fill(ball);
     }
 
@@ -121,14 +125,23 @@ public class ArkanoidView extends JPanel {
 
     }
 
-    public void update() {
-        this.repaint();
-    }
+    // public void update() {
+    //     this.repaint();
+    // }
     
     
     public static Dimension getDefaultSize(GridDimension gd) {
         int width = (int) (PREFEREDSIZE * gd.cols() + CELLMARGIN * (gd.cols() + 1) + 2 * OUTERMARGIN);
         int height = (int) (PREFEREDSIZE * gd.rows() + CELLMARGIN * (gd.cols() + 1) + 2 * OUTERMARGIN);
         return new Dimension(width, height);
+    }
+
+
+    public void pauseGame() {
+        timer.stop();
+    }
+
+    public void resumeGame() {
+        timer.start();
     }
 }
