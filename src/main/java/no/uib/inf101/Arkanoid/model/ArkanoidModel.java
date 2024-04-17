@@ -7,9 +7,8 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
 import javax.swing.Timer;
-import java.awt.event.ActionListener;
 import java.awt.Dimension;
-import java.awt.event.ActionEvent;
+
 
 public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoidModel {
 
@@ -32,16 +31,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
         timer = new Timer(gameRate, e -> clockTick());
         timer.start();
-        
-        // new ActionListener() {
-        //     @Override
-        //     public void actionPerformed(ActionEvent e) {
-        //         clockTick();
-        //     }
-            
-        // });
-
-        // timer.start();
     }
 
     @Override
