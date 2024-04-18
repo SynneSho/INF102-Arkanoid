@@ -1,6 +1,7 @@
 package no.uib.inf101.Arkanoid.model;
 
 
+import no.uib.inf101.Arkanoid.configuration.GameConfig;
 import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
 import no.uib.inf101.grid.GridCell;
@@ -30,7 +31,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
 
         timer = new Timer(gameRate, e -> clockTick());
-        timer.start();
+        setTimer();
     }
 
     @Override
@@ -42,6 +43,36 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
         }
     }
+
+    public void moveBallOnBoard() {
+        int boardWidth = board.getWidth();
+        int boardHeight = board.getHeight();
+        checkForCollision(boardWidth, boardHeight);
+        ball.moveBall();
+    }
+
+    private void checkForCollision(int boardWidth, int boardHeight) {
+        int margin = GameConfig.OUTERMARGIN;
+
+        if (ball.getX() <= margin) {
+            ball.setX(margin);  
+            ball.changeXdirection();
+        } else if (ball.getX() + ball.getSize() > boardWidth) {
+            ball.setX(boardWidth - ball.getSize());  
+            ball.changeXdirection();
+        }
+    
+        if (ball.getY() <= margin) {
+            ball.setY(margin);  
+            ball.changeYdirection();
+        } else if (ball.getY() + ball.getSize() >= boardHeight) {
+            ball.setY(boardHeight - ball.getSize());
+            ball.changeYdirection();
+            //this.gameState = GameState.GAME_OVER;
+        }
+    }
+    
+    
 
 
     private boolean legalMove(Player player) {
@@ -71,11 +102,11 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
     @Override
     public void clockTick() {
-        Dimension dim = getDefaultSize(board.rows(), board.cols());
-        Double height = dim.getHeight();
-        Double width = dim.getWidth();
+        // Dimension dim = board.getBoardSize(board.rows(), board.cols());
+        // Double height = dim.getHeight();
+        // Double width = dim.getWidth();
         if (gameState == GameState.ACTIVE_GAME) {
-            ball.moveBall(width, height);
+            moveBallOnBoard();
         }
     }
 
@@ -97,37 +128,18 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
 
     @Override
-    public int moveRate() {
+    public int getTimerDelay() {
         return gameRate;
     }
 
-
-    public static Dimension getDefaultSize(int rows, int cols) {
-        int width = (int) (30 * cols + 1 * (cols + 1) + 2 * 5);
-        int height = (int) (30 * rows + 1 * (cols + 1) + 2 * 5);
-        return new Dimension(width, height);
+    private void setTimer() {
+        if (this.gameState == GameState.ACTIVE_GAME) {
+            timer.start();
+        }
+        if (this.gameState == GameState.PAUSE) {
+            timer.stop();
+        }
     }
 }
 
-    
-    // @Override
-    // public int moveRate() {
-    //     return 1000;
-    // }
-
-
-
-    // @Override
-    // public void clockTick() {
-    //     this.ball.moveBall();
-    //     if(ball.collides()){
-    //         this.ball.reverseVelocity();
-    //         this.brick.removeAffectedBrick();
-    //         updateScore();
-    //     }
-
-    //     this.clockTick();
-    //     this.repaint();
-
-    // }
 

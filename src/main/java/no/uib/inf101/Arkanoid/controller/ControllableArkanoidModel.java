@@ -39,7 +39,7 @@ public interface ControllableArkanoidModel {
      * Get the time between each update in 
      * the game (in ms)
      */
-    int moveRate();
+    int getTimerDelay();
 
     /**
      * Define what will happen for each clock tick!

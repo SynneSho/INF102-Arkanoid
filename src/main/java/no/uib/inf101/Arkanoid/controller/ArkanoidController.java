@@ -22,11 +22,11 @@ public class ArkanoidController implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if (model.getGameState() == GameState.PAUSE) {
-            if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                model.setGameState(GameState.ACTIVE_GAME);
-            }
-        }
+        // if (model.getGameState() == GameState.PAUSE) {
+        //     if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+        //         model.setGameState(GameState.ACTIVE_GAME);
+        //     }
+        // }
         
         if (model.getGameState() == GameState.ACTIVE_GAME) {
             if (e.getKeyCode() == KeyEvent.VK_LEFT) {
