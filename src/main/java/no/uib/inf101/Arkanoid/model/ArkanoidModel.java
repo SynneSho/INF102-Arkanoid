@@ -9,6 +9,8 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
 import java.awt.Point;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.Timer;
 
@@ -18,6 +20,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     private ArkanoidBoard board;
     private Player player;
     private Ball ball;
+    private List<Brick> bricks;
     private GameState gameState;
     private int gameRate;
     private Timer timer;
@@ -26,23 +29,43 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.board = board;
         this.player = player;
         this.ball = ball;
+        this.bricks = new ArrayList<>();
         this.gameState = GameState.ACTIVE_GAME;
         this.gameRate = 16;
-        board.levelOneBricks();
+        levelOneBricks();
         this.player.startPos(board);
-        board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
 
         timer = new Timer(gameRate, e -> clockTick());
         setTimer();
     }
 
     @Override
+    public GridDimension getDimension() {
+        return board;
+    }
+    
+    @Override
+    public Ball getBall() {
+        return this.ball;
+    }
+    
+    @Override
+    public Iterable<GridCell<CellContent>> getTilesOnBoard() {
+        return board;
+    }
+
+    @Override
+    public Iterable<GridCell<CellContent>> getTilesOnPlayer() {
+        return player;
+    }
+
+    @Override
     public void movePlayer(int move) {
         Player testPlayer = this.player.shiftedBy(move);
         if (legalMove(testPlayer)) {
-            board.setValueOnCells(player.getPos(), player.getSize(), CellContent.EMPTY);
+            //board.setValueOnCells(player.getPos(), player.getSize(), CellContent.EMPTY);
             this.player = testPlayer;
-            board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
+            //board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
         }
     }
 
@@ -102,10 +125,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
         return true; 
     }
-    
-
-    
-
 
     private Point getPixelPosition(CellPosition pos) {
         int row = pos.row();
@@ -126,20 +145,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
     
 
-    @Override
-    public GridDimension getDimension() {
-        return board;
-    }
-
-    @Override
-    public Ball getBall() {
-        return this.ball;
-    }
-
-    @Override
-    public Iterable<GridCell<CellContent>> getTilesOnBoard() {
-        return board;
-    }
 
     @Override
     public void clockTick() {
@@ -182,6 +187,34 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
     }
 
+    public void levelOneBricks() {
+        int limitLeftCol = 4;
+        int limitRightCol = 25;
+
+        for (int row = 2; row < board.rows() / 2; row++) {
+            for (int col = limitLeftCol; col <= limitRightCol; col++) {
+                CellPosition pos = new CellPosition(row, col);
+                Brick brick = new Brick(pos);
+                bricks.add(brick);
+                board.set(pos, brick.getContent());
+            }
+        }
+    }
+
+    public List<Brick> getBricks() {
+        return this.bricks;
+    }
+
+    @Override
+    public Iterable<GridCell<CellContent>> getBricksOnBoard() {
+        List<GridCell<CellContent>> list = new ArrayList<>();
+        for (Brick brick : bricks) {
+            for (GridCell<CellContent> cell : brick) {
+                list.add(cell);
+            }
+        }
+        return list;
+    }
 }
 
 

@@ -2,8 +2,6 @@ package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Color;
 
-import no.uib.inf101.grid.CellPosition;
-
 public class Ball {
 
     private Color color;

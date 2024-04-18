@@ -8,30 +8,32 @@ import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 
 
-public class Brick {
+public class Brick implements Iterable<GridCell<CellContent>>{
 
     private CellPosition pos;
     private Color color;
     private boolean isDestroyed; 
     private CellContent cellContent;
+    private int size;
 
-    public Brick(CellPosition pos, Color color){
+    public Brick(CellPosition pos){
         this.pos = pos;
-        this.color = color;
+        //this.color = color;
         this.isDestroyed = false;
         this.cellContent = CellContent.BASIC_BRICK;
+        this.size = 2;
     }
 
 
-    // @Override
-    // public Iterator<GridCell<CellContent>> iterator() {
-    //     ArrayList<GridCell<CellContent>> list = new ArrayList<>();
-    //     for (int i = 0; i < this.size; i++) {
-    //         CellPosition cp = new CellPosition(this.pos.row(), this.pos.col() + i);
-    //         list.add(new GridCell<CellContent>(cp, this.cellContent));
-    //     }
-    //     return list.iterator();
-    // }
+    @Override
+    public Iterator<GridCell<CellContent>> iterator() {
+        ArrayList<GridCell<CellContent>> list = new ArrayList<>();
+        for (int i = 0; i < this.size; i++) {
+            CellPosition cp = new CellPosition(this.pos.row(), this.pos.col() + i);
+            list.add(new GridCell<CellContent>(cp, this.cellContent));
+        }
+        return list.iterator();
+    }
 
     public void isHit() {
         this.isDestroyed = true;

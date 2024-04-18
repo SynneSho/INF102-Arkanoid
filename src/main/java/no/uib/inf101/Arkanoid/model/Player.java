@@ -50,6 +50,7 @@ public class Player implements Iterable<GridCell<CellContent>> {
     }
 
 
+    @Override
     public Iterator<GridCell<CellContent>> iterator() {
         ArrayList<GridCell<CellContent>> list = new ArrayList<>();
         int row = this.pos.row();

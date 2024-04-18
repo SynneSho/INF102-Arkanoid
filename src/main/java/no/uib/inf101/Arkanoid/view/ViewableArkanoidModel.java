@@ -30,6 +30,22 @@ public interface ViewableArkanoidModel  {
     Ball getBall();
 
 
+    /**
+     * An object that returns all positions on the brick 
+     * with their values
+     * @return an iterable object
+     */
+    Iterable<GridCell<CellContent>> getBricksOnBoard();
+
+
+    /**
+     * An object that returns all positions on the player 
+     * with their values
+     * @return an iterable object
+     */
+    Iterable<GridCell<CellContent>> getTilesOnPlayer();
+
+
 
     /**
      * An object that returns all positions on the brick 

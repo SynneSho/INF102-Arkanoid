@@ -75,6 +75,8 @@ public class ArkanoidView extends JPanel {
          viewableModel.getDimension(), CELLMARGIN);
 
         drawCells(g2, viewableModel.getTilesOnBoard(), converter);
+        drawCells(g2, viewableModel.getBricksOnBoard(), converter);
+        drawCells(g2, viewableModel.getTilesOnPlayer(), converter);
         drawBall(g2, viewableModel);
     }
 
