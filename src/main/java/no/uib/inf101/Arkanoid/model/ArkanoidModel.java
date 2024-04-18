@@ -60,6 +60,17 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
 
     @Override
+    public Iterable<GridCell<CellContent>> getBricksOnBoard() {
+        List<GridCell<CellContent>> list = new ArrayList<>();
+        for (Brick brick : bricks) {
+            for (GridCell<CellContent> cell : brick) {
+                list.add(cell);
+            }
+        }
+        return list;
+    }
+
+    @Override
     public void movePlayer(int move) {
         Player testPlayer = this.player.shiftedBy(move);
         if (legalMove(testPlayer)) {
@@ -75,8 +86,12 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         ballMeetsWall(boardWidth, boardHeight);
         ball.moveBall();
 
-        for (GridCell<CellContent> cell : board) {
-            if (checkCollision(this.ball, cell));
+        for (Brick brick : bricks) {
+            if (checkCollision(this.ball, brick)) {
+                ball.changeXdirection();
+                ball.changeYdirection();
+            }
+
         }
     }
 
@@ -101,13 +116,13 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
     }
 
-    public boolean checkCollision(Ball ball, GridCell<CellContent> cell) {
+    public boolean checkCollision(Ball ball, Brick brick) {
         // Calculate the center of the ball
         double centerX = ball.getX() + ball.getSize() / 2;
         double centerY = ball.getY() + ball.getSize() / 2;
     
         // Calculate the bricks bounding box
-        Point cellPos = getPixelPosition(cell.pos());
+        Point cellPos = getPixelPosition(brick.getPos());
         int cellLeft = cellPos.x;
         int cellRight = cellPos.x + GameConfig.PREFFEREDSIZE;
         int cellTop = cellPos.y;
@@ -148,9 +163,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
     @Override
     public void clockTick() {
-        // Dimension dim = board.getBoardSize(board.rows(), board.cols());
-        // Double height = dim.getHeight();
-        // Double width = dim.getWidth();
         if (gameState == GameState.ACTIVE_GAME) {
             moveBallOnBoard();
         }
@@ -192,28 +204,13 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         int limitRightCol = 25;
 
         for (int row = 2; row < board.rows() / 2; row++) {
-            for (int col = limitLeftCol; col <= limitRightCol; col++) {
+            for (int col = limitLeftCol; col < limitRightCol; col++) {
                 CellPosition pos = new CellPosition(row, col);
                 Brick brick = new Brick(pos);
                 bricks.add(brick);
                 board.set(pos, brick.getContent());
             }
         }
-    }
-
-    public List<Brick> getBricks() {
-        return this.bricks;
-    }
-
-    @Override
-    public Iterable<GridCell<CellContent>> getBricksOnBoard() {
-        List<GridCell<CellContent>> list = new ArrayList<>();
-        for (Brick brick : bricks) {
-            for (GridCell<CellContent> cell : brick) {
-                list.add(cell);
-            }
-        }
-        return list;
     }
 }
 
