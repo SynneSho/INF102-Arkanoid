@@ -4,11 +4,13 @@ package no.uib.inf101.Arkanoid.model;
 import no.uib.inf101.Arkanoid.configuration.GameConfig;
 import no.uib.inf101.Arkanoid.controller.ControllableArkanoidModel;
 import no.uib.inf101.Arkanoid.view.ViewableArkanoidModel;
+import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
+import java.awt.Point;
+
 import javax.swing.Timer;
-import java.awt.Dimension;
 
 
 public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoidModel {
@@ -47,11 +49,15 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     public void moveBallOnBoard() {
         int boardWidth = board.getWidth();
         int boardHeight = board.getHeight();
-        checkForCollision(boardWidth, boardHeight);
+        ballMeetsWall(boardWidth, boardHeight);
         ball.moveBall();
+
+        for (GridCell<CellContent> cell : board) {
+            if (checkCollision(this.ball, cell));
+        }
     }
 
-    private void checkForCollision(int boardWidth, int boardHeight) {
+    private void ballMeetsWall(int boardWidth, int boardHeight) {
         int margin = GameConfig.OUTERMARGIN;
 
         if (ball.getX() <= margin) {
@@ -71,9 +77,44 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             //this.gameState = GameState.GAME_OVER;
         }
     }
+
+    public boolean checkCollision(Ball ball, GridCell<CellContent> cell) {
+        // Calculate the center of the ball
+        double centerX = ball.getX() + ball.getSize() / 2;
+        double centerY = ball.getY() + ball.getSize() / 2;
     
+        // Calculate the bricks bounding box
+        Point cellPos = getPixelPosition(cell.pos());
+        int cellLeft = cellPos.x;
+        int cellRight = cellPos.x + GameConfig.PREFFEREDSIZE;
+        int cellTop = cellPos.y;
+        int cellBottom = cellPos.y + GameConfig.PREFFEREDSIZE;
+        
+        // Calculate the balls bounding box
+        double ballLeft = centerX - ball.getSize() / 2;
+        double ballRight = centerX + ball.getSize() / 2;
+        double ballTop = centerY - ball.getSize() / 2;
+        double ballBottom = centerY + ball.getSize() / 2;
+    
+        // Sjekk om det er en overlapping
+        if (ballRight < cellLeft || ballLeft > cellRight || ballBottom < cellTop || ballTop > cellBottom) {
+            return false; 
+        }
+        return true; 
+    }
     
 
+    
+
+
+    private Point getPixelPosition(CellPosition pos) {
+        int row = pos.row();
+        int col = pos.col();
+        int x = GameConfig.OUTERMARGIN + col * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
+        int y = GameConfig.OUTERMARGIN + row * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
+        return new Point(x,y);
+    }
+    
 
     private boolean legalMove(Player player) {
         for (GridCell<CellContent> cell : player) {
@@ -140,6 +181,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             timer.stop();
         }
     }
+
 }
 
 

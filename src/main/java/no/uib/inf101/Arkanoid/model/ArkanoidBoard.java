@@ -1,7 +1,5 @@
 package no.uib.inf101.Arkanoid.model;
 
-import java.awt.Dimension;
-
 import no.uib.inf101.Arkanoid.configuration.GameConfig;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;

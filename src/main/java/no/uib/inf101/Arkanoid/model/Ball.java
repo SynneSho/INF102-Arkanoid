@@ -24,12 +24,10 @@ public class Ball {
 
     public void changeXdirection() {
         this.xDirection = -xDirection;
-        //x = Math.max(0, Math.min(x, boardWidth)); // Begrense x innenfor brettet
     }
 
     public void changeYdirection() {
         this.yDirection = -yDirection;
-        //y = Math.max(0, Math.min(y, boardHeight)); // Begrense y innenfor brettet
     }
 
     public void moveBall() {
