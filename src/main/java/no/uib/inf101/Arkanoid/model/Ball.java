@@ -76,4 +76,12 @@ public class Ball {
     public int getSize() {
         return this.size;
     }
+
+    public double getXd() {
+        return this.xDirection;
+    }
+
+    public double getYd() {
+        return this.yDirection;
+    }
 }

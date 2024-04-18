@@ -9,6 +9,7 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -87,11 +88,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         ball.moveBall();
 
         for (Brick brick : bricks) {
-            if (checkCollision(this.ball, brick)) {
-                ball.changeXdirection();
-                ball.changeYdirection();
-            }
-
+            checkCollision(this.ball, brick);
         }
     }
 
@@ -116,36 +113,57 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
     }
 
-    public boolean checkCollision(Ball ball, Brick brick) {
-        // Calculate the center of the ball
-        double centerX = ball.getX() + ball.getSize() / 2;
-        double centerY = ball.getY() + ball.getSize() / 2;
-    
+    private void checkCollision(Ball ball, Brick brick) {
         // Calculate the bricks bounding box
-        Point cellPos = getPixelPosition(brick.getPos());
-        int cellLeft = cellPos.x;
-        int cellRight = cellPos.x + GameConfig.PREFFEREDSIZE;
-        int cellTop = cellPos.y;
-        int cellBottom = cellPos.y + GameConfig.PREFFEREDSIZE;
+        Point brickPos = getPixelPosition(brick.getPos());
+        int brickLeft = brickPos.x;
+        int brickRight = brickPos.x + GameConfig.PREFFEREDSIZE;
+        int brickTop = brickPos.y;
+        int brickBottom = brickPos.y + GameConfig.PREFFEREDSIZE;
         
         // Calculate the balls bounding box
-        double ballLeft = centerX - ball.getSize() / 2;
-        double ballRight = centerX + ball.getSize() / 2;
-        double ballTop = centerY - ball.getSize() / 2;
-        double ballBottom = centerY + ball.getSize() / 2;
+        double ballLeft = ball.getX();
+        double ballRight = ballLeft + ball.getSize();
+        double ballTop = ball.getY();
+        double ballBottom = ballTop + ball.getSize();
     
-        // Sjekk om det er en overlapping
-        if (ballRight < cellLeft || ballLeft > cellRight || ballBottom < cellTop || ballTop > cellBottom) {
-            return false; 
+
+        // Check collision from left
+        if (ballRight >= brickLeft && ballLeft < brickLeft && ballBottom > brickTop && ballTop < brickBottom) {
+            ball.setX(brickLeft - ball.getSize());
+            ball.changeXdirection();
+            return;
         }
-        return true; 
+    
+        // Check collision from right
+        if (ballLeft <= brickRight && ballRight > brickRight && ballBottom > brickTop && ballTop < brickBottom) {
+            ball.setX(brickRight);
+            ball.changeXdirection();
+            return;
+        }
+    
+        // Check collision from top
+        if (ballBottom >= brickTop && ballTop < brickTop && ballRight > brickLeft && ballLeft < brickRight) {
+            ball.setY(brickTop - ball.getSize());
+            ball.changeYdirection();
+            return;
+        }
+    
+        // Check collision from bottom
+        if (ballTop <= brickBottom && ballBottom > brickBottom && ballRight > brickLeft && ballLeft < brickRight) {
+            ball.setY(brickBottom);
+            ball.changeYdirection();
+            return;
+        }
     }
 
     private Point getPixelPosition(CellPosition pos) {
         int row = pos.row();
         int col = pos.col();
-        int x = GameConfig.OUTERMARGIN + col * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
-        int y = GameConfig.OUTERMARGIN + row * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
+        int x = GameConfig.OUTERMARGIN + GameConfig.CELLMARGIN + ((GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN) * col);
+        int y = GameConfig.OUTERMARGIN + GameConfig.CELLMARGIN + ((GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN) * row);
+        // int x = GameConfig.OUTERMARGIN + col * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
+        // int y = GameConfig.OUTERMARGIN + row * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
         return new Point(x,y);
     }
     

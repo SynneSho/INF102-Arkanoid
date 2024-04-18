@@ -19,7 +19,6 @@ public class ArkanoidBoard extends Grid<CellContent> {
 
     /**
      *  
-     * 
      * @return the y-coordinate at the bottom of 
      *         the board
      */
@@ -30,12 +29,23 @@ public class ArkanoidBoard extends Grid<CellContent> {
 
     /**
      *  
-     * 
      * @return the x-coordinate at the bottom of 
      *         the board
      */
     public int getWidth() {
         int width = (this.cols() * cellSize) + (this.cols() * cellMargin) + outerMargin;
         return width;
+    }
+
+    public int getCellSize() {
+        return this.cellSize;
+    }
+
+    public int getCellMargin() {
+        return this.cellMargin;
+    }
+
+    public int getOuterMargin() {
+        return this.outerMargin;
     }
 }
