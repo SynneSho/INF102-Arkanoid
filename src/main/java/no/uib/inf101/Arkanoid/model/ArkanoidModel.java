@@ -85,11 +85,31 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         int boardWidth = board.getWidth();
         int boardHeight = board.getHeight();
         ballMeetsWall(boardWidth, boardHeight);
+        ballMeetsPlayer();
         ball.moveBall();
 
         for (Brick brick : bricks) {
             checkCollision(this.ball, brick);
         }
+    }
+
+    private void ballMeetsPlayer() {
+        Point playerPos = getPixelPosition(this.player.getPos());
+        int playerLeft = playerPos.x;
+        int playerRight = playerPos.x + (board.getCellSize() * player.getSize());
+        int playerTop = playerPos.y;
+
+        double ballLeft = ball.getX();
+        double ballRight = ballLeft + ball.getSize();
+        double ballTop = ball.getY();
+        double ballBottom = ballTop + ball.getSize();
+
+        if (ballBottom >= playerTop &&
+            ballLeft <= playerRight &&
+            ballRight >= playerLeft) {
+                ball.setY(playerTop - ball.getSize());
+                ball.changeYdirection();
+            }
     }
 
     private void ballMeetsWall(int boardWidth, int boardHeight) {
@@ -113,6 +133,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
     }
 
+
     private void checkCollision(Ball ball, Brick brick) {
         // Calculate the bricks bounding box
         Point brickPos = getPixelPosition(brick.getPos());
@@ -129,41 +150,51 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     
 
         // Check collision from left
-        if (ballRight >= brickLeft && ballLeft < brickLeft && ballBottom > brickTop && ballTop < brickBottom) {
-            ball.setX(brickLeft - ball.getSize());
-            ball.changeXdirection();
-            return;
+        if (ballRight >= brickLeft && 
+            ballLeft < brickLeft && 
+            ballBottom > brickTop && 
+            ballTop < brickBottom) {
+                ball.setX(brickLeft - ball.getSize());
+                ball.changeXdirection();
+                return;
         }
     
         // Check collision from right
-        if (ballLeft <= brickRight && ballRight > brickRight && ballBottom > brickTop && ballTop < brickBottom) {
-            ball.setX(brickRight);
-            ball.changeXdirection();
-            return;
+        if (ballLeft <= brickRight && 
+            ballRight > brickRight && 
+            ballBottom > brickTop && 
+            ballTop < brickBottom) {
+                ball.setX(brickRight);
+                ball.changeXdirection();
+                return;
         }
     
         // Check collision from top
-        if (ballBottom >= brickTop && ballTop < brickTop && ballRight > brickLeft && ballLeft < brickRight) {
-            ball.setY(brickTop - ball.getSize());
-            ball.changeYdirection();
-            return;
+        if (ballBottom >= brickTop && 
+            ballTop < brickTop && 
+            ballRight > brickLeft && 
+            ballLeft < brickRight) {
+                ball.setY(brickTop - ball.getSize());
+                ball.changeYdirection();
+                return;
         }
     
         // Check collision from bottom
-        if (ballTop <= brickBottom && ballBottom > brickBottom && ballRight > brickLeft && ballLeft < brickRight) {
-            ball.setY(brickBottom);
-            ball.changeYdirection();
-            return;
+        if (ballTop <= brickBottom && 
+            ballBottom > brickBottom && 
+            ballRight > brickLeft && 
+            ballLeft < brickRight) {
+                ball.setY(brickBottom);
+                ball.changeYdirection();
+                return;
         }
     }
 
     private Point getPixelPosition(CellPosition pos) {
         int row = pos.row();
         int col = pos.col();
-        int x = GameConfig.OUTERMARGIN + GameConfig.CELLMARGIN + ((GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN) * col);
-        int y = GameConfig.OUTERMARGIN + GameConfig.CELLMARGIN + ((GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN) * row);
-        // int x = GameConfig.OUTERMARGIN + col * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
-        // int y = GameConfig.OUTERMARGIN + row * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
+        int x = GameConfig.OUTERMARGIN + col * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
+        int y = GameConfig.OUTERMARGIN + row * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
         return new Point(x,y);
     }
     
@@ -226,7 +257,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
                 CellPosition pos = new CellPosition(row, col);
                 Brick brick = new Brick(pos);
                 bricks.add(brick);
-                board.set(pos, brick.getContent());
             }
         }
     }
