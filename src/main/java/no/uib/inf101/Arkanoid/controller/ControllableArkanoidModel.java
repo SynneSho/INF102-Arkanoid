@@ -45,5 +45,7 @@ public interface ControllableArkanoidModel {
      * Define what will happen for each clock tick!
      */
     void clockTick();
+
+    void resetGame();
     
 }

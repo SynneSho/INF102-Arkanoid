@@ -23,7 +23,7 @@ public class ArkanoidView extends JPanel {
     private static final int OUTERMARGIN = GameConfig.OUTERMARGIN;
     private static final int CELLMARGIN = GameConfig.CELLMARGIN;
     public static final int PREFEREDSIZE = GameConfig.PREFFEREDSIZE;
-    private Color backgroundColor = Color.DARK_GRAY;
+    private Color backgroundColor = Color.BLACK;
 
     private ViewableArkanoidModel viewableModel;
     private Dimension defaultSize;

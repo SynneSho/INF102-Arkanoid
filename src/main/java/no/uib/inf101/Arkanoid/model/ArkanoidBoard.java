@@ -49,3 +49,4 @@ public class ArkanoidBoard extends Grid<CellContent> {
         return this.outerMargin;
     }
 }
+

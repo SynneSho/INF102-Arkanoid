@@ -9,7 +9,6 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +24,8 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     private GameState gameState;
     private int gameRate;
     private Timer timer;
+    private int score;
+    private int highScore;
 
     public ArkanoidModel(ArkanoidBoard board, Player player, Ball ball) {
         this.board = board;
@@ -33,6 +34,8 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.bricks = new ArrayList<>();
         this.gameState = GameState.ACTIVE_GAME;
         this.gameRate = 16;
+        this.score = 0;
+        this.highScore = 0;
         levelOneBricks();
         this.player.startPos(board);
 
@@ -75,9 +78,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     public void movePlayer(int move) {
         Player testPlayer = this.player.shiftedBy(move);
         if (legalMove(testPlayer)) {
-            //board.setValueOnCells(player.getPos(), player.getSize(), CellContent.EMPTY);
             this.player = testPlayer;
-            //board.setValueOnCells(player.getPos(), player.getSize(), player.getContent());
         }
     }
 
@@ -113,7 +114,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             ballLeft <= playerRight &&
             ballRight >= playerLeft) {
                 ball.setY(playerTop - ball.getSize());
-                ball.changeYdirection();
+                ball.changeYvelocity();
             }
     }
 
@@ -122,19 +123,17 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
         if (ball.getX() <= margin) {
             ball.setX(margin);  
-            ball.changeXdirection();
+            ball.changeXvelocity();
         } else if (ball.getX() + ball.getSize() > boardWidth) {
             ball.setX(boardWidth - ball.getSize());  
-            ball.changeXdirection();
+            ball.changeXvelocity();
         }
     
         if (ball.getY() <= margin) {
             ball.setY(margin);  
-            ball.changeYdirection();
+            ball.changeYvelocity();
         } else if (ball.getY() + ball.getSize() >= boardHeight) {
-            ball.setY(boardHeight - ball.getSize());
-            ball.changeYdirection();
-            //this.gameState = GameState.GAME_OVER;
+            this.gameState = GameState.GAME_OVER;
         }
     }
 
@@ -154,7 +153,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         double ballBottom = ballTop + ball.getSize();
 
         boolean collided = false;
-    
 
         // Check collision from left
         if (!collided &&
@@ -163,8 +161,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             ballBottom > brickTop && 
             ballTop < brickBottom) {
                 ball.setX(brickLeft - ball.getSize());
-                ball.changeXdirection();
-                brick.changeContent(CellContent.EMPTY);;
+                ball.changeXvelocity();
+                score += brick.getContent().getPoints();
+                brick.changeContent(CellContent.EMPTY);
                 collided = true;
         }
     
@@ -175,8 +174,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             ballBottom > brickTop && 
             ballTop < brickBottom) {
                 ball.setX(brickRight);
-                ball.changeXdirection();
-                brick.changeContent(CellContent.EMPTY);;
+                ball.changeXvelocity();
+                score += brick.getContent().getPoints();
+                brick.changeContent(CellContent.EMPTY);
                 collided = true;
         }
     
@@ -187,8 +187,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             ballRight > brickLeft && 
             ballLeft < brickRight) {
                 ball.setY(brickTop - (ball.getSize() + 1));
-                ball.changeYdirection();
-                brick.changeContent(CellContent.EMPTY);;
+                ball.changeYvelocity();
+                score += brick.getContent().getPoints();
+                brick.changeContent(CellContent.EMPTY);
                 collided = true;
         }
     
@@ -199,8 +200,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             ballRight > brickLeft && 
             ballLeft < brickRight) {
                 ball.setY(brickBottom + ball.getSize());
-                ball.changeYdirection();
-                brick.changeContent(CellContent.EMPTY);;
+                ball.changeYvelocity();
+                score += brick.getContent().getPoints();
+                brick.changeContent(CellContent.EMPTY);
                 collided = true;
         }
         return collided;
@@ -232,6 +234,10 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             }
         }
         bricks = updatedList;
+    }
+
+    private void clearBrickList() {
+        bricks = new ArrayList<>();
     }
     
 
@@ -269,7 +275,10 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         if (this.gameState == GameState.ACTIVE_GAME) {
             timer.start();
         }
-        if (this.gameState == GameState.PAUSE) {
+        else if (this.gameState == GameState.PAUSE) {
+            timer.stop();
+        }
+        else if (this.gameState == GameState.GAME_OVER){
             timer.stop();
         }
     }
@@ -285,6 +294,23 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
                 bricks.add(brick);
             }
         }
+    }
+
+    @Override
+    public void resetGame() {
+        clearBrickList();
+        levelOneBricks();
+        player.startPos(board);
+        ball = new Ball();
+        gameState = GameState.ACTIVE_GAME;
+        updateScore();
+    }
+
+    private void updateScore(){
+        if (score > highScore) {
+            highScore = score;
+        }
+        score = 0;
     }
 }
 

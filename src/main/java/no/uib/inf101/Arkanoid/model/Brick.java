@@ -12,14 +12,13 @@ public class Brick implements Iterable<GridCell<CellContent>>{
 
     private CellPosition pos;
     private Color color;
-    private boolean isDestroyed; 
+    //private boolean isDestroyed; 
     private CellContent cellContent;
     private int size;
 
     public Brick(CellPosition pos){
         this.pos = pos;
-        //this.color = color;
-        this.isDestroyed = false;
+        //this.isDestroyed = false;
         this.cellContent = CellContent.BASIC_BRICK;
         this.size = 2;
     }
@@ -35,17 +34,17 @@ public class Brick implements Iterable<GridCell<CellContent>>{
         return list.iterator();
     }
 
-    public void isHit() {
-        this.isDestroyed = true;
-    }
+    // public void isHit() {
+    //     this.isDestroyed = true;
+    // }
 
     public CellPosition getPos(){
         return this.pos;
     }
 
-    public boolean isDestroyed(){
-        return this.isDestroyed;
-    }
+    // public boolean isDestroyed(){
+    //     return this.isDestroyed;
+    // }
 
     public Color getColor(){
         return this.color;
