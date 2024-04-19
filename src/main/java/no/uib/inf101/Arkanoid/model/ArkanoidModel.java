@@ -88,8 +88,12 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         ballMeetsPlayer();
         ball.moveBall();
 
+
         for (Brick brick : bricks) {
-            checkCollision(this.ball, brick);
+            if (checkCollision(this.ball, brick)) {
+                updateBrickList();
+                break;
+            }
         }
     }
 
@@ -105,6 +109,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         double ballBottom = ballTop + ball.getSize();
 
         if (ballBottom >= playerTop &&
+            ballTop < playerTop &&
             ballLeft <= playerRight &&
             ballRight >= playerLeft) {
                 ball.setY(playerTop - ball.getSize());
@@ -134,11 +139,11 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
 
 
-    private void checkCollision(Ball ball, Brick brick) {
+    private boolean checkCollision(Ball ball, Brick brick) {
         // Calculate the bricks bounding box
         Point brickPos = getPixelPosition(brick.getPos());
         int brickLeft = brickPos.x;
-        int brickRight = brickPos.x + GameConfig.PREFFEREDSIZE;
+        int brickRight = brickPos.x + (GameConfig.PREFFEREDSIZE * brick.getSize());
         int brickTop = brickPos.y;
         int brickBottom = brickPos.y + GameConfig.PREFFEREDSIZE;
         
@@ -147,47 +152,58 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         double ballRight = ballLeft + ball.getSize();
         double ballTop = ball.getY();
         double ballBottom = ballTop + ball.getSize();
+
+        boolean collided = false;
     
 
         // Check collision from left
-        if (ballRight >= brickLeft && 
+        if (!collided &&
+            ballRight >= brickLeft && 
             ballLeft < brickLeft && 
             ballBottom > brickTop && 
             ballTop < brickBottom) {
                 ball.setX(brickLeft - ball.getSize());
                 ball.changeXdirection();
-                return;
+                brick.changeContent(CellContent.EMPTY);;
+                collided = true;
         }
     
         // Check collision from right
-        if (ballLeft <= brickRight && 
+        if (!collided &&
+            ballLeft <= brickRight && 
             ballRight > brickRight && 
             ballBottom > brickTop && 
             ballTop < brickBottom) {
                 ball.setX(brickRight);
                 ball.changeXdirection();
-                return;
+                brick.changeContent(CellContent.EMPTY);;
+                collided = true;
         }
     
         // Check collision from top
-        if (ballBottom >= brickTop && 
+        if (!collided && 
+            ballBottom >= brickTop && 
             ballTop < brickTop && 
             ballRight > brickLeft && 
             ballLeft < brickRight) {
-                ball.setY(brickTop - ball.getSize());
+                ball.setY(brickTop - (ball.getSize() + 1));
                 ball.changeYdirection();
-                return;
+                brick.changeContent(CellContent.EMPTY);;
+                collided = true;
         }
     
         // Check collision from bottom
-        if (ballTop <= brickBottom && 
+        if (!collided &&
+            ballTop <= brickBottom && 
             ballBottom > brickBottom && 
             ballRight > brickLeft && 
             ballLeft < brickRight) {
-                ball.setY(brickBottom);
+                ball.setY(brickBottom + ball.getSize());
                 ball.changeYdirection();
-                return;
+                brick.changeContent(CellContent.EMPTY);;
+                collided = true;
         }
+        return collided;
     }
 
     private Point getPixelPosition(CellPosition pos) {
@@ -206,6 +222,16 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             }
         }
         return true;
+    }
+
+    private void updateBrickList() {
+        List<Brick> updatedList = new ArrayList<>();
+        for (Brick brick : bricks) {
+            if (!(brick.getContent() == CellContent.EMPTY)) {
+                updatedList.add(brick);
+            }
+        }
+        bricks = updatedList;
     }
     
 
@@ -253,7 +279,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         int limitRightCol = 25;
 
         for (int row = 2; row < board.rows() / 2; row++) {
-            for (int col = limitLeftCol; col < limitRightCol; col++) {
+            for (int col = limitLeftCol; col < limitRightCol; col += 2) {
                 CellPosition pos = new CellPosition(row, col);
                 Brick brick = new Brick(pos);
                 bricks.add(brick);

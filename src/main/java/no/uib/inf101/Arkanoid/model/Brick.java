@@ -63,5 +63,9 @@ public class Brick implements Iterable<GridCell<CellContent>>{
         this.cellContent = newContent;
     }
 
+    public int getSize() {
+        return this.size;
+    }
+
 
 }
