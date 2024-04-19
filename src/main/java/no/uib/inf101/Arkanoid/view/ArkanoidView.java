@@ -34,7 +34,7 @@ public class ArkanoidView extends JPanel {
         this.viewableModel = viewableModel;
         this.defaultSize = getDefaultSize(viewableModel.getDimension());
         
-        this.setBackground(backgroundColor);
+        this.setBackground(Color.GRAY);
 
         /*
         Set's ArkanoidView in focus, meaning

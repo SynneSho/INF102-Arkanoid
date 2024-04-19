@@ -9,6 +9,7 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
 import java.awt.Point;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -83,12 +84,12 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
 
     public void moveBallOnBoard() {
-        int boardWidth = board.getWidth();
-        int boardHeight = board.getHeight();
+        Point dimensions = board.getPixelPosition(new CellPosition(board.rows(), board.cols()));
+        int boardWidth = dimensions.x;
+        int boardHeight = dimensions.y;
+        ball.moveBall();
         ballMeetsWall(boardWidth, boardHeight);
         ballMeetsPlayer();
-        ball.moveBall();
-
 
         for (Brick brick : bricks) {
             if (checkCollision(this.ball, brick)) {
@@ -98,8 +99,27 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
     }
 
+    private void ballMeetsWall(int boardWidth, int boardHeight) {
+        int margin = board.getOuterMargin();
+        int upperMargin = board.getOuterMargin(); 
+
+        if (ball.getX() <= margin) {
+            ball.setX(margin);  
+            ball.changeXvelocity();
+        } else if (ball.getX() + ball.getSize() > boardWidth) {
+            ball.setX(boardWidth - ball.getSize());  
+            ball.changeXvelocity();
+        }
+    
+        if (ball.getY() <= upperMargin) {
+            ball.setY(upperMargin);  
+            ball.changeYvelocity();
+        } else if (ball.getY() + ball.getSize() >= boardHeight) {
+            this.gameState = GameState.GAME_OVER;
+        }
+    }
     private void ballMeetsPlayer() {
-        Point playerPos = getPixelPosition(this.player.getPos());
+        Point playerPos = board.getPixelPosition(this.player.getPos());
         int playerLeft = playerPos.x;
         int playerRight = playerPos.x + (board.getCellSize() * player.getSize());
         int playerTop = playerPos.y;
@@ -118,33 +138,14 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             }
     }
 
-    private void ballMeetsWall(int boardWidth, int boardHeight) {
-        int margin = GameConfig.OUTERMARGIN;
-
-        if (ball.getX() <= margin) {
-            ball.setX(margin);  
-            ball.changeXvelocity();
-        } else if (ball.getX() + ball.getSize() > boardWidth) {
-            ball.setX(boardWidth - ball.getSize());  
-            ball.changeXvelocity();
-        }
-    
-        if (ball.getY() <= margin) {
-            ball.setY(margin);  
-            ball.changeYvelocity();
-        } else if (ball.getY() + ball.getSize() >= boardHeight) {
-            this.gameState = GameState.GAME_OVER;
-        }
-    }
-
 
     private boolean checkCollision(Ball ball, Brick brick) {
         // Calculate the bricks bounding box
-        Point brickPos = getPixelPosition(brick.getPos());
+        Point brickPos = board.getPixelPosition(brick.getPos());
         int brickLeft = brickPos.x;
-        int brickRight = brickPos.x + (GameConfig.PREFFEREDSIZE * brick.getSize());
+        int brickRight = brickPos.x + (board.getCellSize() * brick.getSize());
         int brickTop = brickPos.y;
-        int brickBottom = brickPos.y + GameConfig.PREFFEREDSIZE;
+        int brickBottom = brickPos.y + board.getCellSize();
         
         // Calculate the balls bounding box
         double ballLeft = ball.getX();
@@ -207,15 +208,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
         return collided;
     }
-
-    private Point getPixelPosition(CellPosition pos) {
-        int row = pos.row();
-        int col = pos.col();
-        int x = GameConfig.OUTERMARGIN + col * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
-        int y = GameConfig.OUTERMARGIN + row * (GameConfig.PREFFEREDSIZE + GameConfig.CELLMARGIN);
-        return new Point(x,y);
-    }
-    
 
     private boolean legalMove(Player player) {
         for (GridCell<CellContent> cell : player) {

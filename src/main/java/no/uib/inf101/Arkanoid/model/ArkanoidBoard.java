@@ -1,5 +1,7 @@
 package no.uib.inf101.Arkanoid.model;
 
+import java.awt.Point;
+
 import no.uib.inf101.Arkanoid.configuration.GameConfig;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;
@@ -16,27 +18,6 @@ public class ArkanoidBoard extends Grid<CellContent> {
         super(rows, cols, CellContent.EMPTY);
     }
 
-
-    /**
-     *  
-     * @return the y-coordinate at the bottom of 
-     *         the board
-     */
-    public int getHeight() {
-        int height = (this.rows() * cellSize) + (this.rows() * cellMargin) + outerMargin;
-        return height;
-    }
-
-    /**
-     *  
-     * @return the x-coordinate at the bottom of 
-     *         the board
-     */
-    public int getWidth() {
-        int width = (this.cols() * cellSize) + (this.cols() * cellMargin) + outerMargin;
-        return width;
-    }
-
     public int getCellSize() {
         return this.cellSize;
     }
@@ -47,6 +28,14 @@ public class ArkanoidBoard extends Grid<CellContent> {
 
     public int getOuterMargin() {
         return this.outerMargin;
+    }
+
+    public Point getPixelPosition(CellPosition pos) {
+        int row = pos.row();
+        int col = pos.col();
+        int x = outerMargin + col * (cellSize + cellMargin);
+        int y = outerMargin + row * (cellSize + cellMargin);
+        return new Point(x,y);
     }
 }
 
