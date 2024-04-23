@@ -45,6 +45,15 @@ public class CellPositionToPixelConverter {
 
         return new Rectangle2D.Double(cellX, cellY, cellWidth, cellHeight);
     }
+
+    public Rectangle2D getBoundsForBrick(CellPosition cp) {
+        double cellWidth = ((box.getWidth() - margin * gridDimension.cols() - margin) / gridDimension.cols()) * 2;
+        double cellHeight = ((box.getHeight() - margin * gridDimension.rows() - margin) / gridDimension.rows());
+        double cellX = (box.getX() + margin + ((cellWidth + margin) * cp.col()));
+        double cellY = (box.getY()) + margin + ((cellHeight + margin) * cp.row());
+
+        return new Rectangle2D.Double(cellX, cellY, cellWidth, cellHeight);
+    }
 }
 
 //This class is copied from Tetris, and then modified.

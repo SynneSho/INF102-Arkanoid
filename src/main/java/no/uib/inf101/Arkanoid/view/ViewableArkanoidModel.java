@@ -3,6 +3,7 @@ package no.uib.inf101.Arkanoid.view;
 
 import no.uib.inf101.Arkanoid.model.Ball;
 import no.uib.inf101.Arkanoid.model.CellContent;
+import no.uib.inf101.Arkanoid.model.GameState;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
@@ -28,6 +29,12 @@ public interface ViewableArkanoidModel  {
      * @return an object Ball
      */
     Ball getBall();
+
+    int getScore();
+
+    int getHighScore();
+
+    GameState getGameState();
 
 
     /**

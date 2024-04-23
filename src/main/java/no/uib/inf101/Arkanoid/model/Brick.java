@@ -11,7 +11,7 @@ import no.uib.inf101.grid.GridCell;
 public class Brick implements Iterable<GridCell<CellContent>>{
 
     private CellPosition pos;
-    private Color color;
+    //private Color color;
     //private boolean isDestroyed; 
     private CellContent cellContent;
     private int size;
@@ -46,19 +46,19 @@ public class Brick implements Iterable<GridCell<CellContent>>{
     //     return this.isDestroyed;
     // }
 
-    public Color getColor(){
-        return this.color;
-    }
+    // public Color getColor(){
+    //     return this.color;
+    // }
 
-    public void setColor(Color color){
-        this.color = color;
-    }
+    // public void setColor(Color color){
+    //     this.color = color;
+    // }
 
     public CellContent getContent() {
         return this.cellContent;
     }
 
-    public void changeContent(CellContent newContent) {
+    public void setContent(CellContent newContent) {
         this.cellContent = newContent;
     }
 

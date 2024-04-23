@@ -20,6 +20,8 @@ public enum GameState {
      * Runs level one board
      */
     LEVEL_1,
+
+    START,
     
     
     PAUSE;

@@ -31,8 +31,8 @@ public class ArkanoidMain {
 
         //Adapts the size
         frame.pack();
+        //The frame can not be resized
+        frame.setResizable(false);
         frame.setVisible(true);
-
-       //new Thread(() -> model.gameLoop()).start();
     }
 }

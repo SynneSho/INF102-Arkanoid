@@ -1,5 +1,6 @@
 package no.uib.inf101.Arkanoid.controller;
 
+import no.uib.inf101.Arkanoid.model.Ball;
 import no.uib.inf101.Arkanoid.model.GameState;
 
 public interface ControllableArkanoidModel {
@@ -21,6 +22,8 @@ public interface ControllableArkanoidModel {
     GameState getGameState();
 
     void setGameState(GameState state);
+
+    void setTimer();
 
 
     /**

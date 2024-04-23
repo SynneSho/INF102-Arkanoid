@@ -50,15 +50,18 @@ public class TestArkanoidModel {
         model.movePlayer(1);
 
         List<GridCell<CellContent>> rightList = new ArrayList<>();
-        for (GridCell<CellContent> cell : board) {
+        for (GridCell<CellContent> cell : player) {
             rightList.add(cell);
+            if (cell.value() == CellContent.PLAYER_BRICK);
+            System.out.println(cell.pos());
+
         } 
     
-        assertEquals(80, rightList.size());
-        assertFalse(rightList.contains(new GridCell<>(new CellPosition(6, 4), CellContent.PLAYER_BRICK)));
-        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 7), CellContent.PLAYER_BRICK)));
+        assertEquals(3, rightList.size());
+        //assertFalse(rightList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
         assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 6), CellContent.PLAYER_BRICK)));
         assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
+        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 7), CellContent.PLAYER_BRICK)));
     }
 
 
@@ -70,15 +73,15 @@ public class TestArkanoidModel {
         ArkanoidModel model = new ArkanoidModel(board, player, ball);
         model.movePlayer(-1);
 
-        List<GridCell<CellContent>> rightList = new ArrayList<>();
+        List<GridCell<CellContent>> leftList = new ArrayList<>();
         for (GridCell<CellContent> cell : player) {
-            rightList.add(cell);
+            leftList.add(cell);
         } 
     
-        assertEquals(3, rightList.size());
-        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 6), CellContent.PLAYER_BRICK)));
-        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
-        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 4), CellContent.PLAYER_BRICK)));
+        assertEquals(3, leftList.size());
+        assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 6), CellContent.PLAYER_BRICK)));
+        assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
+        assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 4), CellContent.PLAYER_BRICK)));
     }
 
     @Test

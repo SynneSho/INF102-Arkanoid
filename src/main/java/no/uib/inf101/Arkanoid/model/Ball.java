@@ -13,11 +13,16 @@ public class Ball {
 
     public Ball() {
         this.color = Color.ORANGE;
-        this.xVelocity = -6.0;
-        this.yVelocity = -6.0;
+        this.xVelocity = -4.5;
+        this.yVelocity = -4.5;
         this.x = 480.0;
         this.y = 555.0;
         this.size = 15;
+    }
+
+    public void setStartPos() {
+        this.x = 480.0;
+        this.y = 555.0;
     }
 
     public void changeXvelocity() {
@@ -58,11 +63,19 @@ public class Ball {
         return this.size;
     }
 
-    public double getXd() {
+    public double getXv() {
         return this.xVelocity;
     }
 
-    public double getYd() {
+    public double getYv() {
         return this.yVelocity;
+    }
+
+    public void setXv(int num) {
+        this.xVelocity += num;
+    }
+
+    public void setYv(int num) {
+        this.yVelocity += num;
     }
 }

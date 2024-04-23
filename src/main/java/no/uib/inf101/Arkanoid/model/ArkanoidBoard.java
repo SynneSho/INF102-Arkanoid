@@ -5,21 +5,26 @@ import java.awt.Point;
 import no.uib.inf101.Arkanoid.configuration.GameConfig;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;
-import no.uib.inf101.grid.GridCell;
 
 public class ArkanoidBoard extends Grid<CellContent> {
 
     private final int outerMargin = GameConfig.OUTERMARGIN;
     private final int cellMargin = GameConfig.CELLMARGIN;
-    private final int cellSize = GameConfig.PREFFEREDSIZE;
+    private final int cellHeight = GameConfig.PREFFEREDSIZE;
+    private final int cellWidth = GameConfig.BRICKWIDTH;
+    private final int upperMargin = GameConfig.UPPERMARGIN;
 
 
     public ArkanoidBoard(int rows, int cols) {
         super(rows, cols, CellContent.EMPTY);
     }
 
-    public int getCellSize() {
-        return this.cellSize;
+    public int getCellHeight() {
+        return this.cellHeight;
+    }
+
+    public int getCellWidth() {
+        return this.cellWidth;
     }
 
     public int getCellMargin() {
@@ -30,12 +35,17 @@ public class ArkanoidBoard extends Grid<CellContent> {
         return this.outerMargin;
     }
 
+    public int getUpperMargin() {
+        return this.upperMargin;
+    }
+
     public Point getPixelPosition(CellPosition pos) {
         int row = pos.row();
         int col = pos.col();
-        int x = outerMargin + col * (cellSize + cellMargin);
-        int y = outerMargin + row * (cellSize + cellMargin);
+        int x = outerMargin + col * (cellHeight + cellMargin);
+        int y = upperMargin + row * (cellHeight + cellMargin);
         return new Point(x,y);
     }
+
 }
 
