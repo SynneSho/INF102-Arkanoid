@@ -105,6 +105,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         for (Brick brick : bricks) {
             if (checkCollision(this.ball, brick)) {
                 updateBrickList();
+                handleCollision(brick);
                 break;
             }
         }
@@ -154,7 +155,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         // Calculate the bricks bounding box
         Point brickPos = board.getPixelPosition(brick.getPos());
         int brickLeft = brickPos.x;
-        int brickRight = brickPos.x + (board.getCellHeight() * brick.getSize()-1);
+        int brickRight = brickPos.x + (board.getCellHeight() * brick.getSize());
         int brickTop = brickPos.y;
         int brickBottom = brickPos.y + board.getCellHeight();
 
@@ -176,7 +177,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             collisionFromLeft(ballTop, ballBottom, ballRight, 
                             ballLeft, brickTop, brickBottom, 
                             brickLeft, brick)) {
-                handleCollision(brick);
                 return true;
         }
 
@@ -193,6 +193,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
                 ballTop < brickBottom) {
             ball.setX(brickRight);
             ball.changeXvelocity();
+
             return true;
         }
         return false;

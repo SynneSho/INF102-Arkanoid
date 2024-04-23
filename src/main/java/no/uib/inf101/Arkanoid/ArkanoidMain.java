@@ -23,7 +23,6 @@ public class ArkanoidMain {
         ArkanoidModel model = new ArkanoidModel(board, player, ball);
         ArkanoidView view = new ArkanoidView(model);
         new ArkanoidController(model, view);
-        System.out.println(player.getPos());
 
         JFrame frame = new JFrame(WINDOW_TITLE);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
