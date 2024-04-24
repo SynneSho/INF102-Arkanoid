@@ -13,8 +13,8 @@ public class Ball {
 
     public Ball() {
         this.color = Color.ORANGE;
-        this.xVelocity = -4.5;
-        this.yVelocity = -4.5;
+        this.xVelocity = -5.0;
+        this.yVelocity = -5.0;
         this.x = 480.0;
         this.y = 555.0;
         this.size = 15;
