@@ -17,8 +17,6 @@ import no.uib.inf101.Arkanoid.model.CellContent;
 import no.uib.inf101.Arkanoid.model.GameState;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
-import no.uib.inf101.grid.GridDimension;
-import no.uib.inf101.tetris.view.Inf101Graphics;
 
 
 /**
@@ -29,10 +27,10 @@ import no.uib.inf101.tetris.view.Inf101Graphics;
 
 public class ArkanoidView extends JPanel {
 
-    private static final int OUTERMARGIN = GameConfig.OUTERMARGIN;
-    private static final int CELLMARGIN = GameConfig.CELLMARGIN;
-    private static final int PREFEREDSIZE = GameConfig.PREFFEREDSIZE;
-    private static final int UPPERMARGIN = GameConfig.UPPERMARGIN;
+    private static final double OUTERMARGIN = GameConfig.OUTERMARGIN;
+    private static final double CELLMARGIN = GameConfig.CELLMARGIN;
+    //private static final int PREFEREDSIZE = GameConfig.PREFEREDSIZE;
+    private static final double UPPERMARGIN = GameConfig.UPPERMARGIN;
 
     private Color backgroundColor = Color.BLACK;
 
@@ -46,7 +44,7 @@ public class ArkanoidView extends JPanel {
         this.viewableModel = viewableModel;
         this.bodyFont = new Font("Georgia", Font.BOLD, 20);
         this.header = new Font("Georgia", Font.BOLD, 50);
-        this.defaultSize = getDefaultSize(viewableModel.getDimension());
+        this.defaultSize = GameConfig.getDefaultSize(viewableModel.getDimension());
 
         this.setBackground(Color.GRAY);
         this.setFocusable(true);
@@ -99,14 +97,15 @@ public class ArkanoidView extends JPanel {
         g2.fill(box);
 
         CellPositionToPixelConverter converter = new CellPositionToPixelConverter(
-                box, viewableModel.getDimension(), CELLMARGIN);
+            box, viewableModel.getDimension(), CELLMARGIN);
+
 
         drawCells(g2, viewableModel.getTilesOnBoard(), converter);
         drawCells(g2, viewableModel.getBricksOnBoard(), converter);
         drawCells(g2, viewableModel.getTilesOnPlayer(), converter);
         drawBall(g2, viewableModel);
-        drawScore(g2, (int) this.getWidth() / 10, UPPERMARGIN-15);
-        drawHighScore(g2, (int) this.getWidth() / 3, UPPERMARGIN-15);
+        drawScore(g2, (int) this.getWidth() / 10, (int) UPPERMARGIN-15);
+        drawHighScore(g2, (int) this.getWidth() / 3, (int) UPPERMARGIN-15);
 
         if (viewableModel.getGameState() == GameState.START) {
             drawStartScreen(g2);
@@ -144,19 +143,7 @@ public class ArkanoidView extends JPanel {
             g2.fill(tile);
         }
     }
-    // private static void drawBricks(Graphics2D g2, Iterable<GridCell<CellContent>>
-    // iterable,
-    // CellPositionToPixelConverter converter) {
-    // for (GridCell<CellContent> cell :iterable) {
-    // CellPosition pos = cell.pos();
-    // CellContent content = cell.value();
-    // Color color = getCellContentColor(content);
-    // Rectangle2D tile = converter.getBoundsForBrick(pos);
 
-    // g2.setColor(color);
-    // g2.fill(tile);
-    // }
-    // }
 
     private void drawStartScreen(Graphics2D graphic2D) {
         Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
@@ -184,7 +171,7 @@ public class ArkanoidView extends JPanel {
         String gameOver = "GAME OVER";
         String restart = "Press enter to restart the game";
         String highScore = "HighScore: " + viewableModel.getHighScore();
-        Inf101Graphics.drawCenteredString(graphic2D, gameOver, 0, 0, this.getWidth(), this.getHeight());
+        Inf101Graphics.drawCenteredString(graphic2D, gameOver, 0, 0, this.getWidth(), this.getHeight()/2);
         graphic2D.setFont(bodyFont);
         graphic2D.setColor(Color.DARK_GRAY);
         Inf101Graphics.drawCenteredString(graphic2D, restart, 0, 0, this.getWidth(), this.getHeight() + 280);
@@ -257,12 +244,6 @@ public class ArkanoidView extends JPanel {
         g2.setColor(backgroundColor);
         g2.setFont(bodyFont);
         g2.drawString(score, width, height);
-    }
-
-    private static Dimension getDefaultSize(GridDimension gd) {
-        int width = (int) (PREFEREDSIZE * gd.cols() + CELLMARGIN * (gd.cols() + 1) + 2 * OUTERMARGIN);
-        int height = (int) (PREFEREDSIZE * gd.rows() + CELLMARGIN * (gd.rows() + 1) + OUTERMARGIN) + UPPERMARGIN; //
-        return new Dimension(width, height);
     }
 
 }

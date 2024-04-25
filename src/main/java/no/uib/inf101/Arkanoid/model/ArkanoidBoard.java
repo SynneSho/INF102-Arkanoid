@@ -13,11 +13,10 @@ import no.uib.inf101.grid.Grid;
  */
 public class ArkanoidBoard extends Grid<CellContent> {
 
-    private final int outerMargin = GameConfig.OUTERMARGIN;
-    private final int cellMargin = GameConfig.CELLMARGIN;
-    private final int cellHeight = GameConfig.PREFFEREDSIZE;
-    private final int cellWidth = GameConfig.BRICKWIDTH;
-    private final int upperMargin = GameConfig.UPPERMARGIN;
+    private final double outerMargin = GameConfig.OUTERMARGIN;
+    private final double cellMargin = GameConfig.CELLMARGIN;
+    private final double cellSize = GameConfig.PREFEREDSIZE;
+    private final double upperMargin = GameConfig.UPPERMARGIN;
 
 
 
@@ -32,23 +31,19 @@ public class ArkanoidBoard extends Grid<CellContent> {
         super(rows, cols, CellContent.EMPTY);
     }
 
-    public int getCellHeight() {
-        return this.cellHeight;
+    public double getCellSize() {
+        return this.cellSize;
     }
 
-    public int getCellWidth() {
-        return this.cellWidth;
-    }
-
-    public int getCellMargin() {
+    public double getCellMargin() {
         return this.cellMargin;
     }
 
-    public int getOuterMargin() {
+    public double getOuterMargin() {
         return this.outerMargin;
     }
 
-    public int getUpperMargin() {
+    public double getUpperMargin() {
         return this.upperMargin;
     }
 
@@ -65,10 +60,15 @@ public class ArkanoidBoard extends Grid<CellContent> {
     public Point getPixelPosition(CellPosition pos) {
         int row = pos.row();
         int col = pos.col();
-        int x = outerMargin + col * (cellHeight + cellMargin);
-        int y = upperMargin + row * (cellHeight + cellMargin);
+        int x = (int) (outerMargin + col * (cellSize + cellMargin));
+        int y = (int) (upperMargin + row * (cellSize + cellMargin));
         return new Point(x,y);
     }
+
+
+        // CellPositionToPixelConverter converter = new CellPositionToPixelConverter(this);
+        // return converter.getPixelPosition(pos);
+
 
 }
 

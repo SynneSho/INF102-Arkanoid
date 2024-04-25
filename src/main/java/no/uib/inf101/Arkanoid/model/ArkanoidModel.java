@@ -6,7 +6,6 @@ import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +34,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.gameRate = 16; // vurdere å ikke ha denne som feltvariabel, men hente i en metode?
         this.score = 0;
         this.highScore = 0;
-
+        
         this.player.startPos(board);
         this.ball.setStartPos();
         this.setLevel();
@@ -100,159 +99,26 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
      * board and updates the game state accordingly.
     */
     public void moveBallOnBoard() {
-        Point dimensions = board.getPixelPosition(
-                new CellPosition(board.rows(), board.cols()));
-        int boardWidth = dimensions.x;
-        int boardHeight = dimensions.y;
-
+    CollisionDetection check = new CollisionDetection(
+        this.ball, this.bricks, this.board, this.player);
+        
         ball.moveBall();
-        checkCollisionWithWall(boardWidth, boardHeight);
-        checkCollisionwithPlayer();
+        check.collisionWithWall();
+        if (check.collisionwithPlayer()) {
+            ball.changeYvelocity();
+        }
+
+        if (!(check.legalBallMove())) {
+            this.gameState = GameState.GAME_OVER;
+        }
 
         for (Brick brick : bricks) {
-            if (checkCollision(this.ball, brick)) {
+            if (check.checkCollision(this.ball, brick)) {
                 updateBrickList();
-                handleCollision(brick);
+                changeContent(brick);
                 break;
             }
         }
-    }
-
-    private void checkCollisionWithWall(int boardWidth, int boardHeight) {
-        int margin = board.getOuterMargin();
-        int upperMargin = board.getUpperMargin();
-
-        if (ball.getX() <= margin) {
-            ball.setX(margin);
-            ball.changeXvelocity();
-        } else if (ball.getX() + ball.getSize() > boardWidth) {
-            ball.setX(boardWidth - ball.getSize());
-            ball.changeXvelocity();
-        }
-
-        if (ball.getY() <= upperMargin) {
-            ball.setY(upperMargin);
-            ball.changeYvelocity();
-        } else if (ball.getY() + ball.getSize() >= boardHeight) {
-            this.gameState = GameState.GAME_OVER;
-        }
-    }
-
-    private void checkCollisionwithPlayer() {
-        Point playerPos = board.getPixelPosition(this.player.getPos());
-        int playerLeft = playerPos.x;
-        int playerRight = playerPos.x + (board.getCellHeight() * player.getSize());
-        int playerTop = playerPos.y;
-
-        double ballLeft = ball.getX();
-        double ballRight = ballLeft + (ball.getSize() - 1);
-        double ballTop = ball.getY();
-        double ballBottom = ballTop + (ball.getSize() - 1);
-
-        if (ballBottom >= playerTop &&
-                ballTop < playerTop &&
-                ballLeft <= playerRight &&
-                ballRight >= playerLeft) {
-            ball.setY(playerTop - ball.getSize());
-            ball.changeYvelocity();
-        }
-    }
-
-    private boolean checkCollision(Ball ball, Brick brick) {
-        // Calculate the bricks bounding box
-        Point brickPos = board.getPixelPosition(brick.getPos());
-        int brickLeft = brickPos.x;
-        int brickRight = brickPos.x + (board.getCellHeight() * brick.getSize());
-        int brickTop = brickPos.y;
-        int brickBottom = brickPos.y + board.getCellHeight();
-
-        // Calculate the balls bounding box
-        double ballLeft = ball.getX();
-        double ballRight = ballLeft + ball.getSize();
-        double ballTop = ball.getY();
-        double ballBottom = ballTop + ball.getSize();
-
-        if (collisionFromBottom(ballTop, ballBottom, ballRight,
-                ballLeft, brickBottom, brickRight,
-                brickLeft, brick) ||
-                collisionFromTop(ballTop, ballBottom, ballRight,
-                        ballLeft, brickTop, brickRight,
-                        brickLeft, brick)
-                ||
-                collisionFromRight(ballTop, ballBottom, ballRight,
-                        ballLeft, brickTop, brickRight,
-                        brickBottom, brick)
-                ||
-                collisionFromLeft(ballTop, ballBottom, ballRight,
-                        ballLeft, brickTop, brickBottom,
-                        brickLeft, brick)) {
-            return true;
-        }
-
-        return false;
-    }
-
-    private boolean collisionFromRight(double ballTop, double ballBottom,
-            double ballRight, double ballLeft,
-            int brickTop, int brickRight, int brickBottom, Brick brick) {
-
-        if (ballLeft < brickRight &&
-                ballRight > brickRight &&
-                ballBottom > brickTop &&
-                ballTop < brickBottom) {
-            ball.setX(brickRight);
-            ball.changeXvelocity();
-
-            return true;
-        }
-        return false;
-    }
-
-    private boolean collisionFromLeft(double ballTop, double ballBottom,
-            double ballRight, double ballLeft,
-            int brickTop, int brickBottom, int brickLeft,
-            Brick brick) {
-
-        if (ballRight > brickLeft &&
-                ballLeft < brickLeft &&
-                ballBottom > brickTop &&
-                ballTop < brickBottom) {
-            ball.setX(brickLeft - (ball.getSize()));
-            ball.changeXvelocity();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean collisionFromBottom(double ballTop, double ballBottom,
-            double ballRight, double ballLeft,
-            int brickBottom, int brickRight,
-            int brickLeft, Brick brick) {
-
-        if (ballTop < brickBottom &&
-                ballBottom > brickBottom &&
-                ballRight > brickLeft &&
-                ballLeft < brickRight) {
-            ball.setY(brickBottom + ball.getSize());
-            ball.changeYvelocity();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean collisionFromTop(double ballTop, double ballBottom,
-            double ballRight, double ballLeft, int brickTop,
-            int brickRight, int brickLeft, Brick brick) {
-
-        if (ballBottom > brickTop &&
-                ballTop < brickTop &&
-                ballRight > brickLeft &&
-                ballLeft < brickRight) {
-            ball.setY(brickTop - (ball.getSize()));
-            ball.changeYvelocity();
-            return true;
-        }
-        return false;
     }
 
     /**
@@ -261,7 +127,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
      * 
      * @param brick
      */
-    private void handleCollision(Brick brick) {
+    private void changeContent(Brick brick) {
         if (brick.getContent() == CellContent.BASIC_BRICK) {
             brick.setContent(CellContent.EMPTY);
         }
