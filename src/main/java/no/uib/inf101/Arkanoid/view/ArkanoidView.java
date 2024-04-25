@@ -29,13 +29,11 @@ public class ArkanoidView extends JPanel {
 
     private static final double OUTERMARGIN = GameConfig.OUTERMARGIN;
     private static final double CELLMARGIN = GameConfig.CELLMARGIN;
-    //private static final int PREFEREDSIZE = GameConfig.PREFEREDSIZE;
     private static final double UPPERMARGIN = GameConfig.UPPERMARGIN;
-
-    private Color backgroundColor = Color.BLACK;
 
     private ViewableArkanoidModel viewableModel;
     private Dimension defaultSize;
+    private ColorTheme colorTheme;
     private Timer timer;
     private Font bodyFont;
     private Font header;
@@ -44,9 +42,10 @@ public class ArkanoidView extends JPanel {
         this.viewableModel = viewableModel;
         this.bodyFont = new Font("Georgia", Font.BOLD, 20);
         this.header = new Font("Georgia", Font.BOLD, 50);
+        this.colorTheme = new DefaultColorTheme();
         this.defaultSize = GameConfig.getDefaultSize(viewableModel.getDimension());
 
-        this.setBackground(Color.GRAY);
+        this.setBackground(colorTheme.getFrameColor());
         this.setFocusable(true);
         this.setPreferredSize(defaultSize);
 
@@ -93,16 +92,16 @@ public class ArkanoidView extends JPanel {
                 UPPERMARGIN,
                 this.getWidth() - OUTERMARGIN * 2,
                 this.getHeight() - OUTERMARGIN - UPPERMARGIN);
-        g2.setColor(backgroundColor);
+        g2.setColor(colorTheme.getBackgroundColor());
         g2.fill(box);
 
         CellPositionToPixelConverter converter = new CellPositionToPixelConverter(
             box, viewableModel.getDimension(), CELLMARGIN);
 
 
-        drawCells(g2, viewableModel.getTilesOnBoard(), converter);
-        drawCells(g2, viewableModel.getBricksOnBoard(), converter);
-        drawCells(g2, viewableModel.getTilesOnPlayer(), converter);
+        drawCells(g2, viewableModel.getTilesOnBoard(), converter, colorTheme);
+        drawCells(g2, viewableModel.getBricksOnBoard(), converter, colorTheme);
+        drawCells(g2, viewableModel.getTilesOnPlayer(), converter, colorTheme);
         drawBall(g2, viewableModel);
         drawScore(g2, (int) this.getWidth() / 10, (int) UPPERMARGIN-15);
         drawHighScore(g2, (int) this.getWidth() / 3, (int) UPPERMARGIN-15);
@@ -132,11 +131,11 @@ public class ArkanoidView extends JPanel {
      *                      cell positions to pixel coordinates
      */
     private static void drawCells(Graphics2D g2, Iterable<GridCell<CellContent>> iterableModel,
-            CellPositionToPixelConverter converter) {
+            CellPositionToPixelConverter converter, ColorTheme colorTheme) {
         for (GridCell<CellContent> cell : iterableModel) {
             CellPosition pos = cell.pos();
             CellContent content = cell.value();
-            Color color = getCellContentColor(content);
+            Color color = colorTheme.getCellColor(content);
             Rectangle2D tile = converter.getBoundsForCell(pos);
 
             g2.setColor(color);
@@ -147,7 +146,7 @@ public class ArkanoidView extends JPanel {
 
     private void drawStartScreen(Graphics2D graphic2D) {
         Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
-        graphic2D.setColor(Color.decode("#FED85D"));
+        graphic2D.setColor(colorTheme.getStartColor());
         graphic2D.fill(screen);
 
         graphic2D.setFont(new Font("Algerian", Font.BOLD, 100));
@@ -164,7 +163,7 @@ public class ArkanoidView extends JPanel {
 
     private void drawGameOverScreen(Graphics2D graphic2D) {
         Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
-        graphic2D.setColor(Color.BLACK);
+        graphic2D.setColor(colorTheme.getGameOverColor());
         graphic2D.fill(screen);
         graphic2D.setFont(new Font("Georgia", Font.BOLD, 100));
         graphic2D.setColor(Color.RED);
@@ -180,7 +179,7 @@ public class ArkanoidView extends JPanel {
 
     private void drawPauseScreen(Graphics2D graphic2D) {
         Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
-        graphic2D.setColor(new Color(0, 0, 0, 128));
+        graphic2D.setColor(colorTheme.getPauseColor());
         graphic2D.fill(screen);
         graphic2D.setFont(header);
         graphic2D.setColor(Color.decode("#DC143C"));
@@ -203,45 +202,16 @@ public class ArkanoidView extends JPanel {
         g2.fill(ball);
     }
 
-
-    /**
-     * This methode maps different types of bricks (including player) 
-     * to specific colors.
-     * 
-     * @param content The type of cell content whose color 
-     *                is to be retrieved
-     * @return        The {@link color} associated with each 
-     *                type of CellContent
-     */
-    private static Color getCellContentColor(CellContent content) {
-        switch (content) {
-            case PLAYER_BRICK:
-                return Color.decode("#DC143C"); // Red
-            case BASIC_BRICK:
-                return Color.decode("#3CB371"); // Green
-            case STRONG_BRICK:
-                return Color.decode("#FED85D"); // Yellow
-            case STRONGER_BRICK:
-                return Color.decode("#1E90FF"); // Blue
-            case EXTRA_STRONG_BRICK:
-                return Color.decode("#FF69B4"); // Pink
-            case EMPTY:
-            default:
-                return Color.BLACK;
-        }
-
-    }
-
     private void drawScore(Graphics2D g2, int width, int height) {
         String score = "Score: " + viewableModel.getScore();
-        g2.setColor(backgroundColor);
+        g2.setColor(colorTheme.getBackgroundColor());
         g2.setFont(bodyFont);
         g2.drawString(score, width, height);
     }
 
     private void drawHighScore(Graphics2D g2, int width, int height) {
         String score = "HighScore: " + viewableModel.getHighScore();
-        g2.setColor(backgroundColor);
+        g2.setColor(colorTheme.getBackgroundColor());
         g2.setFont(bodyFont);
         g2.drawString(score, width, height);
     }
