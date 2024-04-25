@@ -32,7 +32,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.bricks = new ArrayList<>();
         this.gameState = GameState.START;
         this.level = Level.LevelOne;
-        this.gameRate = 16;
+        this.gameRate = 16; // vurdere å ikke ha denne som feltvariabel, men hente i en metode?
         this.score = 0;
         this.highScore = 0;
 
@@ -92,6 +92,12 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         return this.score;
     }
 
+    /**
+     * Moves the ball on the board, checks for collisions with the walls, 
+     * the player and bricks. It handles the interactions when a collision 
+     * is detected. This method coordinates the ball's movement on the 
+     * board and updates the game state accordingly.
+    */
     public void moveBallOnBoard() {
         Point dimensions = board.getPixelPosition(
                 new CellPosition(board.rows(), board.cols()));
@@ -165,25 +171,27 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         double ballTop = ball.getY();
         double ballBottom = ballTop + ball.getSize();
 
-        if (collisionFromBottom(ballTop, ballBottom, ballRight, 
-                            ballLeft, brickBottom, brickRight, 
-                            brickLeft, brick) ||
-            collisionFromTop(ballTop, ballBottom, ballRight, 
-                            ballLeft, brickTop, brickRight, 
-                            brickLeft, brick) ||
-            collisionFromRight(ballTop, ballBottom, ballRight, 
-                            ballLeft, brickTop, brickRight, 
-                            brickBottom, brick) ||
-            collisionFromLeft(ballTop, ballBottom, ballRight, 
-                            ballLeft, brickTop, brickBottom, 
-                            brickLeft, brick)) {
-                return true;
+        if (collisionFromBottom(ballTop, ballBottom, ballRight,
+                ballLeft, brickBottom, brickRight,
+                brickLeft, brick) ||
+                collisionFromTop(ballTop, ballBottom, ballRight,
+                        ballLeft, brickTop, brickRight,
+                        brickLeft, brick)
+                ||
+                collisionFromRight(ballTop, ballBottom, ballRight,
+                        ballLeft, brickTop, brickRight,
+                        brickBottom, brick)
+                ||
+                collisionFromLeft(ballTop, ballBottom, ballRight,
+                        ballLeft, brickTop, brickBottom,
+                        brickLeft, brick)) {
+            return true;
         }
 
         return false;
     }
 
-    private boolean collisionFromRight(double ballTop, double ballBottom, 
+    private boolean collisionFromRight(double ballTop, double ballBottom,
             double ballRight, double ballLeft,
             int brickTop, int brickRight, int brickBottom, Brick brick) {
 
@@ -199,9 +207,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         return false;
     }
 
-    private boolean collisionFromLeft(double ballTop, double ballBottom, 
+    private boolean collisionFromLeft(double ballTop, double ballBottom,
             double ballRight, double ballLeft,
-            int brickTop, int brickBottom, int brickLeft, 
+            int brickTop, int brickBottom, int brickLeft,
             Brick brick) {
 
         if (ballRight > brickLeft &&
@@ -215,9 +223,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         return false;
     }
 
-    private boolean collisionFromBottom(double ballTop, double ballBottom, 
+    private boolean collisionFromBottom(double ballTop, double ballBottom,
             double ballRight, double ballLeft,
-            int brickBottom, int brickRight, 
+            int brickBottom, int brickRight,
             int brickLeft, Brick brick) {
 
         if (ballTop < brickBottom &&
@@ -231,7 +239,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         return false;
     }
 
-    private boolean collisionFromTop(double ballTop, double ballBottom, 
+    private boolean collisionFromTop(double ballTop, double ballBottom,
             double ballRight, double ballLeft, int brickTop,
             int brickRight, int brickLeft, Brick brick) {
 
@@ -246,6 +254,12 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         return false;
     }
 
+    /**
+     * Updates the {@link CellContent} on the brick that is hit
+     * Checks if the board is empty, and updates the score.
+     * 
+     * @param brick
+     */
     private void handleCollision(Brick brick) {
         if (brick.getContent() == CellContent.BASIC_BRICK) {
             brick.setContent(CellContent.EMPTY);
@@ -256,19 +270,21 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         if (brick.getContent() == CellContent.STRONGER_BRICK) {
             brick.setContent(CellContent.STRONG_BRICK);
         }
-        checkBoard();
-        updateScore(brick);
-
-    }
-
-    // kopiert fra chatGPT
-    private void checkBoard() {
-        boolean allEmpty = bricks.stream().allMatch(brick -> brick.getContent() == CellContent.EMPTY);
-        if (allEmpty) {
-            this.level = Level.LevelTwo;
+        if (emptyBoard()) {
             ball.setStartPos();
             setLevel();
         }
+        updateScore(brick);
+    }
+
+    // allEmpty setningen er kopiert fra chatGPT
+    private boolean emptyBoard() {
+        boolean allEmpty = bricks.stream().allMatch(brick -> brick.getContent() == CellContent.EMPTY);
+        if (allEmpty) {
+            this.level = Level.LevelTwo;
+            return true;
+        }
+        return false;
     }
 
     private void updateScore(Brick brick) {
@@ -278,6 +294,13 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         }
     }
 
+
+    /**
+     * Checks if a player's move is within the grid.
+     * 
+     * @param player The current player
+     * @return       True if the move is legal, false otherwise
+     */
     private boolean legalMove(Player player) {
         for (GridCell<CellContent> cell : player) {
             if (!board.positionIsOnGrid(cell.pos())) {
@@ -303,14 +326,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
     @Override
     public void clockTick() {
-        if (gameState == GameState.ACTIVE_GAME) {
+        if (this.gameState == GameState.ACTIVE_GAME) {
             moveBallOnBoard();
         }
-    }
-
-    @Override
-    public void setGameRate(int rate) {
-        this.gameRate += rate;
     }
 
     @Override
@@ -324,11 +342,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     }
 
     @Override
-    public int getTimerDelay() {
-        return gameRate;
-    }
-
-    @Override
     public void setTimer() {
         if (this.gameState == GameState.ACTIVE_GAME) {
             timer.start();
@@ -336,40 +349,37 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             timer.stop();
         }
     }
-
-    private void setLevel() {
-        if (this.level == Level.LevelOne) {
-            levelOneBricks();
-        }
-        if (this.level == Level.LevelTwo) {
-            levelTwoBricks();
-        }
-    }
-
-    public void levelOneBricks() {
+    
+    /**
+     * Updates the board placing the bricks for level one
+     */
+    private void levelOneBricks() {
         int limitLeftCol = 4;
         int limitRightCol = 25;
         int limitUpperRow = 2;
         int limitLowerRow = board.rows() / 2;
-
+        
         for (int row = limitUpperRow; row < limitLowerRow; row++) {
             for (int col = limitLeftCol; col < limitRightCol; col += 2) {
                 CellPosition pos = new CellPosition(row, col);
                 Brick brick = new Brick(pos);
                 if (row <= limitUpperRow + 1) {
-                brick.setContent(CellContent.STRONG_BRICK);
+                    brick.setContent(CellContent.STRONG_BRICK);
                 }
                 bricks.add(brick);
             }
         }
     }
-
-    public void levelTwoBricks() {
+    
+    /**
+     * Updates the board, placing the bricks for level two
+     */
+    private void levelTwoBricks() {
         int limitLeftCol = 4;
         int limitRightCol = 25;
         int limitUpperRow = 2;
         int limitLowerRow = board.rows() / 2;
-
+        
         for (int row = limitUpperRow; row < limitLowerRow; row++) {
             for (int col = limitLeftCol; col < limitRightCol; col += 2) {
                 CellPosition pos = new CellPosition(row, col);
@@ -379,7 +389,19 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
                 }
                 bricks.add(brick);
             }
-
+            
+        }
+    }
+    
+    /**
+     * Updates the level in the game
+     */
+    private void setLevel() {
+        if (this.level == Level.LevelOne) {
+            levelOneBricks();
+        }
+        if (this.level == Level.LevelTwo) {
+            levelTwoBricks();
         }
     }
 
@@ -389,7 +411,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.level = Level.LevelOne;
         setLevel();
         player.startPos(board);
-        ball = new Ball();
+        ball.setStartPos();
         gameState = GameState.ACTIVE_GAME;
         score = 0;
     }

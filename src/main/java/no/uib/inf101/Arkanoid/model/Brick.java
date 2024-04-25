@@ -1,6 +1,5 @@
 package no.uib.inf101.Arkanoid.model;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -8,17 +7,27 @@ import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 
 
+/**
+ * Represents a brick in the ArkanoidGame.
+ * Each brick has a cellContent that identify the type of 
+ * brick, a position and size.
+ */
+
 public class Brick implements Iterable<GridCell<CellContent>>{
 
-    private CellPosition pos;
-    //private Color color;
-    //private boolean isDestroyed; 
+    private final CellPosition pos;
+    private final int size;
     private CellContent cellContent;
-    private int size;
 
+
+    /**
+     * Constructs a brick with the default value basic_brick,
+     * placed at the given position
+     * 
+     * @param pos The position of the Brick on the Arkanoid board
+     */
     public Brick(CellPosition pos){
         this.pos = pos;
-        //this.isDestroyed = false;
         this.cellContent = CellContent.BASIC_BRICK;
         this.size = 2;
     }
@@ -34,25 +43,9 @@ public class Brick implements Iterable<GridCell<CellContent>>{
         return list.iterator();
     }
 
-    // public void isHit() {
-    //     this.isDestroyed = true;
-    // }
-
     public CellPosition getPos(){
         return this.pos;
     }
-
-    // public boolean isDestroyed(){
-    //     return this.isDestroyed;
-    // }
-
-    // public Color getColor(){
-    //     return this.color;
-    // }
-
-    // public void setColor(Color color){
-    //     this.color = color;
-    // }
 
     public CellContent getContent() {
         return this.cellContent;
@@ -65,6 +58,4 @@ public class Brick implements Iterable<GridCell<CellContent>>{
     public int getSize() {
         return this.size;
     }
-
-
 }

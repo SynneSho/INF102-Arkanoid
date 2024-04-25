@@ -2,6 +2,10 @@ package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Color;
 
+/**
+ * Represents the ball used in the Arkanoid game.
+ */
+
 public class Ball {
 
     private Color color;
@@ -13,31 +17,54 @@ public class Ball {
 
     public Ball() {
         this.color = Color.ORANGE;
-        this.xVelocity = -5.0;
-        this.yVelocity = -5.0;
+        this.xVelocity = -5.5;
+        this.yVelocity = -5.5;
         this.x = 480.0;
         this.y = 555.0;
         this.size = 15;
     }
 
+    /**
+     * Initializes the ball's starting position and velocity. 
+     * Sets the initial coordinates of the ball and defines its 
+     * initial movement direction and speed
+     */
     public void setStartPos() {
         this.x = 480.0;
         this.y = 555.0;
+        this.xVelocity = -5.5;
+        this.yVelocity = -5.5;
     }
 
-    public void changeXvelocity() {
-        this.xVelocity = -xVelocity;
-    }
-
-    public void changeYvelocity() {
-        this.yVelocity = -yVelocity;
-    }
-
+    /**
+     * Updates the ball's position based on its current velocity.
+     */
     public void moveBall() {
         this.x += xVelocity;
         this.y += yVelocity;
     }
 
+    /**
+     * Reverses the horizontal velocity of the ball.
+     */
+    public void changeXvelocity() {
+        this.xVelocity = -xVelocity;
+    }
+
+    /**
+     * Reverses the vertical velocity of the ball.
+     */
+    public void changeYvelocity() {
+        this.yVelocity = -yVelocity;
+    }
+
+    public double getXv() {
+        return this.xVelocity;
+    }
+
+    public double getYv() {
+        return this.yVelocity;
+    }
 
     public double getX() {
         return this.x;
@@ -63,19 +90,4 @@ public class Ball {
         return this.size;
     }
 
-    public double getXv() {
-        return this.xVelocity;
-    }
-
-    public double getYv() {
-        return this.yVelocity;
-    }
-
-    public void setXv(int num) {
-        this.xVelocity += num;
-    }
-
-    public void setYv(int num) {
-        this.yVelocity += num;
-    }
 }

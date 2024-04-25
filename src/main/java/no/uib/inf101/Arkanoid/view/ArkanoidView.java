@@ -20,6 +20,13 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.tetris.view.Inf101Graphics;
 
+
+/**
+ * Provides the graphical user interface for the Arkanoid game.
+ * This class is responsible for drawing the game on the screen.
+ * It also draws different gamestates.
+ */
+
 public class ArkanoidView extends JPanel {
 
     private static final int OUTERMARGIN = GameConfig.OUTERMARGIN;
@@ -49,6 +56,14 @@ public class ArkanoidView extends JPanel {
         timer.start();
     }
 
+
+    /**
+     * Custom painting method for the game view.
+     * This method is called by the Swing framework to render the component.
+     * It delegates the drawing of the game by calling the {@code drawGame} method.
+     *
+     * @param g the {@code Graphics} object used for drawing
+     */
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -63,6 +78,17 @@ public class ArkanoidView extends JPanel {
         drawGame(g2);
     }
 
+
+    /**
+     * Draws the board game.
+     * Calls the {@code drawCells} methode to draw the cells, 
+     * bricks and the Player on the board. 
+     * Calls the {@code drawBall} to draw the ball.
+     * It also checks the game state, and draws the necassary screen.
+     *
+     * @param graphic2D the {@code Graphics2D} object used for
+     *                  drawing the game elements
+     */
     private void drawGame(Graphics2D g2) {
         Rectangle2D box = new Rectangle2D.Double(
                 OUTERMARGIN,
@@ -96,6 +122,16 @@ public class ArkanoidView extends JPanel {
 
     }
 
+    /**
+     * Draws the cells on the board, including bricks.
+     * Iterates over a set of {@code GridCell<CellContent>} objects 
+     * and draws each one at its position on the board.
+     *
+     * @param graphic2D     the {@code Graphics2D} object used for drawing
+     * @param iterableModel the iterable collection of grid cells to be drawn
+     * @param converter     a {@code CellPositionToPixelConverter} to convert 
+     *                      cell positions to pixel coordinates
+     */
     private static void drawCells(Graphics2D g2, Iterable<GridCell<CellContent>> iterableModel,
             CellPositionToPixelConverter converter) {
         for (GridCell<CellContent> cell : iterableModel) {
@@ -180,6 +216,16 @@ public class ArkanoidView extends JPanel {
         g2.fill(ball);
     }
 
+
+    /**
+     * This methode maps different types of bricks (including player) 
+     * to specific colors.
+     * 
+     * @param content The type of cell content whose color 
+     *                is to be retrieved
+     * @return        The {@link color} associated with each 
+     *                type of CellContent
+     */
     private static Color getCellContentColor(CellContent content) {
         switch (content) {
             case PLAYER_BRICK:

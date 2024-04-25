@@ -1,54 +1,56 @@
 package no.uib.inf101.Arkanoid.controller;
 
-import no.uib.inf101.Arkanoid.model.Ball;
 import no.uib.inf101.Arkanoid.model.GameState;
+
+/**
+ * Defines the operations that can controll the Arkanoid game model.
+ */
 
 public interface ControllableArkanoidModel {
 
-
     /**
-     * Methode that moves the player on the board.
-     * The player can just move sideways, and within 
-     * the bounds of the board
+     * Moves the player horizontally on the board, 
+     * within the bounds of the board
      * 
-     * @param move number of cols to move the player
-     * @return true if the move is possible, false
-     *         otherwise.
+     * @param move number of columns to move the player
+     *             positive values move the player to the right,
+     *             negative values move the player to the left.
      */
     void movePlayer(int move);
 
-    void setGameRate(int rate);
-
+    /**
+     * Retrieves the current state of the game
+     * 
+     * @return the current {@link GameState}
+     */
     GameState getGameState();
 
+    /**
+     * Sets a new game state
+     * 
+     * @param state the new state to be set.
+     */
     void setGameState(GameState state);
 
-    void setTimer();
-
 
     /**
-     * 
-     */
-    //void moveBall();
-
-
-    /**
-     * returns the state of the game
-     */
-    //GameState getGameState();
-
-
-    /**
-     * Get the time between each update in 
-     * the game (in ms)
-     */
-    int getTimerDelay();
-
-    /**
-     * Define what will happen for each clock tick!
+     * Progresses the game state forward by a single tick. Called by a timer
+     * to simulate the progression of time within the game, causing the ball to
+     * move continously.
      */
     void clockTick();
 
+    /**
+     * Reset the game to initial state, called when restarting
+     * the game.
+     */
     void resetGame();
-    
+
+    /**
+     * Controls the timer based on the games current state.
+     * Starts the timer when the game is active, otherwise it stops
+     * the timer.
+     */
+    void setTimer();
+
 }
