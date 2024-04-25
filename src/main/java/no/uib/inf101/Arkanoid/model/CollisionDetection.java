@@ -54,7 +54,7 @@ public class CollisionDetection {
         return true;
     }
 
-    public boolean collisionwithPlayer() {
+    public void collisionwithPlayer() {
         Point playerPos = board.getPixelPosition(this.player.getPos());
         int playerLeft = playerPos.x;
         double playerRight = playerPos.x + (board.getCellSize() * this.player.getSize());
@@ -70,9 +70,8 @@ public class CollisionDetection {
             ballLeft <= playerRight &&
             ballRight >= playerLeft) {
             ball.setY(playerTop - ball.getSize());
-            return true;
+            ball.changeYvelocity();
         }
-        return false;
     }
 
     public boolean checkCollision(Ball ball, Brick brick) {

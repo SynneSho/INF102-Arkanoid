@@ -102,7 +102,7 @@ public class ArkanoidView extends JPanel {
         drawCells(g2, viewableModel.getTilesOnBoard(), converter, colorTheme);
         drawCells(g2, viewableModel.getBricksOnBoard(), converter, colorTheme);
         drawCells(g2, viewableModel.getTilesOnPlayer(), converter, colorTheme);
-        drawBall(g2, viewableModel);
+        drawBall(g2, viewableModel, colorTheme);
         drawScore(g2, (int) this.getWidth() / 10, (int) UPPERMARGIN-15);
         drawHighScore(g2, (int) this.getWidth() / 3, (int) UPPERMARGIN-15);
 
@@ -192,13 +192,13 @@ public class ArkanoidView extends JPanel {
     }
 
 
-    private static void drawBall(Graphics2D g2, ViewableArkanoidModel model) {
+    private static void drawBall(Graphics2D g2, ViewableArkanoidModel model, ColorTheme colorTheme) {
         Double x = model.getBall().getX();
         Double y = model.getBall().getY();
 
         Ellipse2D ball = new Ellipse2D.Double(x, y, model.getBall().getSize(), model.getBall().getSize());
 
-        g2.setColor(model.getBall().getColor());
+        g2.setColor(colorTheme.getBallColor());
         g2.fill(ball);
     }
 

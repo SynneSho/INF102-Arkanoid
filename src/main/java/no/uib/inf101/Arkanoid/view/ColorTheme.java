@@ -55,4 +55,11 @@ public interface ColorTheme {
      */
     public Color getPauseColor();
 
+    /**
+     * Returns the color used to display the ball.
+     * 
+     * @return The {@link Color} of the ball.
+     */
+    public Color getBallColor();
+
 }

@@ -59,4 +59,9 @@ public class DefaultColorTheme implements ColorTheme {
         return new Color(0, 0, 0, 128);
     }
 
+    @Override
+    public Color getBallColor() {
+        return Color.ORANGE;
+    }
+
 }

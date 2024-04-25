@@ -22,7 +22,6 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     private Timer timer;
     private int score;
     private int highScore;
-    private Level level;
 
     public ArkanoidModel(ArkanoidBoard board, Player player, Ball ball) {
         this.board = board;
@@ -30,14 +29,13 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.ball = ball;
         this.bricks = new ArrayList<>();
         this.gameState = GameState.START;
-        this.level = Level.LevelOne;
         this.gameRate = 16; // vurdere å ikke ha denne som feltvariabel, men hente i en metode?
         this.score = 0;
         this.highScore = 0;
         
         this.player.startPos(board);
         this.ball.setStartPos();
-        this.setLevel();
+        levelOneBricks();
 
         timer = new Timer(gameRate, e -> clockTick());
         setTimer();
@@ -104,9 +102,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         
         ball.moveBall();
         check.collisionWithWall();
-        if (check.collisionwithPlayer()) {
-            ball.changeYvelocity();
-        }
+        check.collisionwithPlayer();
 
         if (!(check.legalBallMove())) {
             this.gameState = GameState.GAME_OVER;
@@ -114,9 +110,9 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
 
         for (Brick brick : bricks) {
             if (check.checkCollision(this.ball, brick)) {
-                updateBrickList();
                 changeContent(brick);
-                break;
+                updateBrickList();
+                updateScore();
             }
         }
     }
@@ -131,30 +127,28 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         if (brick.getContent() == CellContent.BASIC_BRICK) {
             brick.setContent(CellContent.EMPTY);
         }
-        if (brick.getContent() == CellContent.STRONG_BRICK) {
+        else if (brick.getContent() == CellContent.STRONG_BRICK) {
             brick.setContent(CellContent.BASIC_BRICK);
         }
-        if (brick.getContent() == CellContent.STRONGER_BRICK) {
+        else if (brick.getContent() == CellContent.STRONGER_BRICK) {
             brick.setContent(CellContent.STRONG_BRICK);
         }
         if (emptyBoard()) {
             ball.setStartPos();
-            setLevel();
+            levelTwoBricks();
         }
-        updateScore(brick);
     }
 
     // allEmpty setningen er kopiert fra chatGPT
     private boolean emptyBoard() {
         boolean allEmpty = bricks.stream().allMatch(brick -> brick.getContent() == CellContent.EMPTY);
         if (allEmpty) {
-            this.level = Level.LevelTwo;
             return true;
         }
         return false;
     }
 
-    private void updateScore(Brick brick) {
+    private void updateScore() {
         score += 10;
         if (score > highScore) {
             highScore = score;
@@ -259,24 +253,11 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             
         }
     }
-    
-    /**
-     * Updates the level in the game
-     */
-    private void setLevel() {
-        if (this.level == Level.LevelOne) {
-            levelOneBricks();
-        }
-        if (this.level == Level.LevelTwo) {
-            levelTwoBricks();
-        }
-    }
 
     @Override
     public void resetGame() {
         clearBrickList();
-        this.level = Level.LevelOne;
-        setLevel();
+        levelOneBricks();
         player.startPos(board);
         ball.setStartPos();
         gameState = GameState.ACTIVE_GAME;
