@@ -58,4 +58,39 @@ public class Brick implements Iterable<GridCell<CellContent>>{
     public int getSize() {
         return this.size;
     }
+
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((pos == null) ? 0 : pos.hashCode());
+        result = prime * result + size;
+        result = prime * result + ((cellContent == null) ? 0 : cellContent.hashCode());
+        return result;
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Brick other = (Brick) obj;
+        if (pos == null) {
+            if (other.pos != null)
+                return false;
+        } else if (!pos.equals(other.pos))
+            return false;
+        if (size != other.size)
+            return false;
+        if (cellContent != other.cellContent)
+            return false;
+        return true;
+    }
+
+    
 }

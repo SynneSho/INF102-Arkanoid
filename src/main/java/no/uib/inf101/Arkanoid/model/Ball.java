@@ -1,6 +1,9 @@
 package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Color;
+import java.awt.Point;
+
+import no.uib.inf101.grid.GridDimension;
 
 /**
  * Represents the ball used in the Arkanoid game.
@@ -19,9 +22,9 @@ public class Ball {
         this.color = Color.ORANGE;
         this.xVelocity = -5.5;
         this.yVelocity = -5.5;
-        this.x = 480.0;
-        this.y = 555.0;
-        this.size = 15;
+        this.x = 0.0;
+        this.y = 0.0;
+        this.size = 15; 
     }
 
     /**
@@ -30,8 +33,8 @@ public class Ball {
      * initial movement direction and speed
      */
     public void setStartPos() {
-        this.x = 480.0;
-        this.y = 555.0;
+        this.x = 480;
+        this.y = 580;
         this.xVelocity = -5.5;
         this.yVelocity = -5.5;
     }

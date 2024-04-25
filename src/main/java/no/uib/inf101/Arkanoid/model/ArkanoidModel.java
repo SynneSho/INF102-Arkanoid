@@ -37,7 +37,8 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.highScore = 0;
 
         this.player.startPos(board);
-        setLevel();
+        this.ball.setStartPos();
+        this.setLevel();
 
         timer = new Timer(gameRate, e -> clockTick());
         setTimer();

@@ -105,8 +105,8 @@ public class ArkanoidView extends JPanel {
         drawCells(g2, viewableModel.getBricksOnBoard(), converter);
         drawCells(g2, viewableModel.getTilesOnPlayer(), converter);
         drawBall(g2, viewableModel);
-        drawScore(g2, this.getWidth() / 5, UPPERMARGIN - 5);
-        drawHighScore(g2, this.getWidth() / 2, UPPERMARGIN - 5);
+        drawScore(g2, (int) this.getWidth() / 10, UPPERMARGIN-15);
+        drawHighScore(g2, (int) this.getWidth() / 3, UPPERMARGIN-15);
 
         if (viewableModel.getGameState() == GameState.START) {
             drawStartScreen(g2);
@@ -249,14 +249,14 @@ public class ArkanoidView extends JPanel {
         String score = "Score: " + viewableModel.getScore();
         g2.setColor(backgroundColor);
         g2.setFont(bodyFont);
-        Inf101Graphics.drawCenteredString(g2, score, 0, 0, width, height);
+        g2.drawString(score, width, height);
     }
 
     private void drawHighScore(Graphics2D g2, int width, int height) {
         String score = "HighScore: " + viewableModel.getHighScore();
         g2.setColor(backgroundColor);
         g2.setFont(bodyFont);
-        Inf101Graphics.drawCenteredString(g2, score, 0, 0, width, height);
+        g2.drawString(score, width, height);
     }
 
     private static Dimension getDefaultSize(GridDimension gd) {

@@ -1,6 +1,7 @@
 package no.uib.inf101.Arkanoid.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -14,12 +15,23 @@ import no.uib.inf101.grid.GridCell;
 
 public class TestPlayer {
 
+    @Test
+    public void testHashCodeAndEquals() {
+        Player p1 = new Player();
+        Player p2 = new Player();
+        Player p3 = new Player().shiftedBy(1);
+    
+        assertEquals(p1, p2);
+        assertEquals(p1.hashCode(), p2.hashCode());
+        assertNotEquals(p1, p3);
+      }
+
     /**
      * Testing that the player is placed at the center of 
      * the board
      */
     @Test
-    public void testInitializePlacedPlayer() {
+    public void testStartPosPlayer() {
         ArkanoidBoard board = new ArkanoidBoard(8, 10);
         Player player = new Player();
         player.startPos(board);
@@ -39,7 +51,7 @@ public class TestPlayer {
     * Testing that the player moves in the correct direction
     */
     @Test
-    public void testMovePlayerRight() {
+    public void testShiftPlayerRight() {
         Player player = new Player().shiftedBy(1);
 
         List<GridCell<CellContent>> rightList = new ArrayList<>();
@@ -58,7 +70,7 @@ public class TestPlayer {
 
 
     @Test
-    public void testMovePlayerLeft() {
+    public void testShiftPlayerLeft() {
         ArkanoidBoard board = new ArkanoidBoard(8, 10);
         Player player = new Player();
         player.startPos(board);

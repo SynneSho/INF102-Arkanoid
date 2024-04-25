@@ -14,10 +14,9 @@ import no.uib.inf101.grid.GridCell;
 
 public class TestArkanoidModel {
 
-
     /**
-     * Testing that the bricks is placed correctly in the 
-     * model. 
+     * Testing that the bricks is placed correctly in the
+     * on the board when constructing a new model
      */
     @Test
     public void testBrickCornerPlacement() {
@@ -27,20 +26,25 @@ public class TestArkanoidModel {
         ArkanoidModel model = new ArkanoidModel(board, player, ball);
 
         List<GridCell<CellContent>> list = new ArrayList<>();
-        for (GridCell<CellContent> cell : board) {
+        for (GridCell<CellContent> cell : model.getBricksOnBoard()) {
             list.add(cell);
-        } 
+        }
 
-        assertEquals(600, list.size());
-        assertTrue(list.contains(new GridCell<>(new CellPosition(2, 4), CellContent.BASIC_BRICK)));
-        assertTrue(list.contains(new GridCell<>(new CellPosition(2, 25), CellContent.BASIC_BRICK)));
-        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 4), CellContent.EXTRA_STRONG_BRICK)));
-        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 25), CellContent.EXTRA_STRONG_BRICK)));
+        assertEquals(176, list.size());
+        assertTrue(list.contains(new GridCell<>(new CellPosition(2, 4), CellContent.STRONG_BRICK)));
+        assertTrue(list.contains(new GridCell<>(new CellPosition(2, 25), CellContent.STRONG_BRICK)));
+        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 4), CellContent.BASIC_BRICK)));
+        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 25), CellContent.BASIC_BRICK)));
+        assertFalse(list.contains(new GridCell<>(new CellPosition(2, 3), CellContent.STRONG_BRICK)));
+        assertFalse(list.contains(new GridCell<>(new CellPosition(2, 26), CellContent.STRONG_BRICK)));
+        assertFalse(list.contains(new GridCell<>(new CellPosition(10, 4), CellContent.BASIC_BRICK)));
+        assertFalse(list.contains(new GridCell<>(new CellPosition(10, 25), CellContent.BASIC_BRICK)));
+
     }
 
-    /** 
-    * Testing that the player moves in the correct direction
-    */
+    /**
+     * Testing that the player moves in the correct direction
+     */
     @Test
     public void testMovePlayerRight() {
         ArkanoidBoard board = new ArkanoidBoard(8, 10);
@@ -52,18 +56,13 @@ public class TestArkanoidModel {
         List<GridCell<CellContent>> rightList = new ArrayList<>();
         for (GridCell<CellContent> cell : player) {
             rightList.add(cell);
-            if (cell.value() == CellContent.PLAYER_BRICK);
-            System.out.println(cell.pos());
+        }
 
-        } 
-    
         assertEquals(3, rightList.size());
-        //assertFalse(rightList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
         assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 6), CellContent.PLAYER_BRICK)));
         assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
-        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 7), CellContent.PLAYER_BRICK)));
+        assertTrue(rightList.contains(new GridCell<>(new CellPosition(6, 4), CellContent.PLAYER_BRICK)));
     }
-
 
     @Test
     public void testMovePlayerLeft() {
@@ -76,8 +75,8 @@ public class TestArkanoidModel {
         List<GridCell<CellContent>> leftList = new ArrayList<>();
         for (GridCell<CellContent> cell : player) {
             leftList.add(cell);
-        } 
-    
+        }
+
         assertEquals(3, leftList.size());
         assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 6), CellContent.PLAYER_BRICK)));
         assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
@@ -95,10 +94,10 @@ public class TestArkanoidModel {
         List<GridCell<CellContent>> rightList = new ArrayList<>();
         for (GridCell<CellContent> cell : player) {
             rightList.add(cell);
-        } 
-    
+        }
+
         /**
-         * Verifies that the player remains in the original 
+         * Verifies that the player remains in the original
          * position after attempting an illegal move (right side)
          */
         assertEquals(3, rightList.size());
@@ -110,10 +109,10 @@ public class TestArkanoidModel {
         List<GridCell<CellContent>> leftList = new ArrayList<>();
         for (GridCell<CellContent> cell : player) {
             leftList.add(cell);
-        } 
-    
+        }
+
         /**
-         * Verifies that the player remains in the original 
+         * Verifies that the player remains in the original
          * position after attempting an illegal move (left side)
          */
         assertEquals(3, leftList.size());
@@ -121,4 +120,5 @@ public class TestArkanoidModel {
         assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 5), CellContent.PLAYER_BRICK)));
         assertTrue(leftList.contains(new GridCell<>(new CellPosition(6, 4), CellContent.PLAYER_BRICK)));
     }
+
 }
