@@ -19,6 +19,7 @@ Link til Youtube film: https://youtu.be/aNcHCUjmXdQ
 - Grid-pakken er hentet fra semesteroppgave 1 (Laget av Torstein Jarl Fagerbakke Strømme)
 - Colorview, gameState og CellPositionToPixelConverter er hentet og modifisert fra semesteroppgave 1
 - View klassen er sterkt inspirert av sem 1
+- Inf101Graphics.java er hentet fra semesteroppgave 1
 - Fått hjelp av gruppeledere
 - Kode som er hentet direkte fra annen kilde er markert i kommentarer
 - brukt chatGPT for inspirasjon og tips (ikke direkte kode, annet enn det som er skrevet i kommentarer)
