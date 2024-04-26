@@ -64,11 +64,5 @@ public class ArkanoidBoard extends Grid<CellContent> {
         int y = (int) (upperMargin + row * (cellSize + cellMargin));
         return new Point(x,y);
     }
-
-
-        // CellPositionToPixelConverter converter = new CellPositionToPixelConverter(this);
-        // return converter.getPixelPosition(pos);
-
-
 }
 

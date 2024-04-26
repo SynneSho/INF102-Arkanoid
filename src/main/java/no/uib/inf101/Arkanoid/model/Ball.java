@@ -23,7 +23,7 @@ public class Ball {
     /**
      * Initializes the ball's starting position and velocity. 
      * Sets the initial coordinates of the ball and defines its 
-     * initial movement direction and speed
+     * initial movement, direction and speed
      */
     public void setStartPos() {
         this.x = 480;
@@ -54,6 +54,12 @@ public class Ball {
         this.yVelocity = -yVelocity;
     }
 
+    /**
+     * Set's both xVelocity and yVelocity to the given 
+     * number
+     * 
+     * @param v The new velocity for X and Y
+     */
     public void setVelocity(int v) {
         this.xVelocity = v;
         this.yVelocity = v;

@@ -110,6 +110,4 @@ public class Brick implements Iterable<GridCell<CellContent>>{
             return false;
         return true;
     }
-
-    
 }

@@ -1,23 +1,20 @@
 package no.uib.inf101.Arkanoid.model;
 
 import java.awt.Point;
-import java.util.List;
 
 import no.uib.inf101.grid.CellPosition;
 
 public class CollisionDetection {
 
-    Ball ball;
-    List<Brick> bricks;
-    ArkanoidBoard board;
-    int boardWidth;
-    int boardHeight;
-    Player player;
+    private Ball ball;
+    private ArkanoidBoard board;
+    private int boardWidth;
+    private int boardHeight;
+    private Player player;
 
     
-    public CollisionDetection(Ball ball, List<Brick> bricks, ArkanoidBoard board, Player player) {
+    public CollisionDetection(Ball ball, ArkanoidBoard board, Player player) {
         this.ball = ball;
-        this.bricks = bricks;
         this.board = board;
         this.player = player;
         
@@ -28,6 +25,10 @@ public class CollisionDetection {
         this.boardHeight = dim.y;
     }
 
+    /**
+     * Checks if the ball collides with the left, right or
+     * top of the game board, and changes the velocity accordingly
+     */
     public void collisionWithWall() {
         double margin = board.getOuterMargin();
         double upperMargin = board.getUpperMargin();
@@ -47,6 +48,12 @@ public class CollisionDetection {
         }   
     }
 
+    /**
+     * Check if the ball moves in an illegal position within the
+     * game board
+     * 
+     * @return true if legal move, false otherwive
+     */
     public boolean legalBallMove() {
         if (ball.getY() + ball.getSize() >= boardHeight) {
             return false;
@@ -54,6 +61,12 @@ public class CollisionDetection {
         return true;
     }
 
+
+    /**
+     * Checks if the ball collide with the player, and
+     * changes the velocity and ball position accordingly
+     * 
+     */
     public void collisionwithPlayer() {
         Point playerPos = board.getPixelPosition(this.player.getPos());
         int playerLeft = playerPos.x;
@@ -74,11 +87,20 @@ public class CollisionDetection {
         }
     }
 
+    /**
+     * Checks if the ball collides with a specified brick on the board.
+     * This method calculates the bounding boxes of both the ball and the brick
+     * and checks if there is any overlap between them from any direction.
+     *
+     * @param ball The ball whose collision is being checked.
+     * @param brick The brick with which collision is being checked.
+     * @return true if there is a collision between the ball and the brick, false otherwise.
+     */
     public boolean checkCollision(Ball ball, Brick brick) {
         // Calculate the bricks bounding box
         Point brickPos = board.getPixelPosition(brick.getPos());
         int brickLeft = brickPos.x;
-        double brickRight = brickPos.x + (board.getCellSize() * brick.getSize());
+        double brickRight = brickPos.x + (board.getCellSize()*brick.getSize());
         int brickTop = brickPos.y;
         double brickBottom = brickPos.y + board.getCellSize();
 
@@ -107,8 +129,8 @@ public class CollisionDetection {
     }
 
     private boolean collisionFromRight(double ballTop, double ballBottom,
-            double ballRight, double ballLeft,
-            double brickTop, double brickRight, double brickBottom, Brick brick) {
+            double ballRight, double ballLeft, double brickTop, 
+            double brickRight, double brickBottom, Brick brick) {
 
         if (ballLeft < brickRight &&
             ballRight > brickRight &&

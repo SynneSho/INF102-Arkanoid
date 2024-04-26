@@ -51,7 +51,8 @@ public class Player implements Iterable<GridCell<CellContent>> {
      * @return a new {@code Player} with the updated position
      */
     public Player shiftedBy(int move) {
-        CellPosition newPos = new CellPosition(this.pos.row(), this.pos.col() + move);
+        CellPosition newPos = new CellPosition(
+            this.pos.row(), this.pos.col() + move);
         return new Player(this.size, newPos);
     }
 

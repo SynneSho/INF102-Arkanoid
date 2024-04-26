@@ -37,7 +37,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.ball.setStartPos();
         levelOneBricks();
 
-        timer = new Timer(gameRate, e -> clockTick());
+        this.timer = new Timer(gameRate, e -> clockTick());
         setTimer();
     }
 
@@ -103,7 +103,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
     */
     public void moveBallOnBoard() {
     CollisionDetection check = new CollisionDetection(
-        this.ball, this.bricks, this.board, this.player);
+        this.ball, this.board, this.player);
         
         ball.moveBall();
 

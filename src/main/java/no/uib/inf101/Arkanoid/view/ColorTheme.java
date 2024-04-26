@@ -6,8 +6,8 @@ import no.uib.inf101.Arkanoid.model.CellContent;
 
 /**
  * Defines the color theme for a Arkanoid game.
- * This interface specifies methods for retrieving colors for elements of the
- * game.
+ * This interface specifies methods for retrieving colors for 
+ * elements of the game.
  */
 public interface ColorTheme {
 
@@ -15,7 +15,8 @@ public interface ColorTheme {
      * Returns the color for a specific cell based on its CellContent.
      *
      * @param color The CellContent representation of the cell's color.
-     * @return The {@link Color} object associated with the specified character.
+     * @return The {@link Color} object associated 
+     *         with the specified character.
      */
     public Color getCellColor(CellContent content);
 

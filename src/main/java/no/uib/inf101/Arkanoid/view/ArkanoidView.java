@@ -43,7 +43,8 @@ public class ArkanoidView extends JPanel {
         this.bodyFont = new Font("Georgia", Font.BOLD, 20);
         this.header = new Font("Georgia", Font.BOLD, 50);
         this.colorTheme = new DefaultColorTheme();
-        this.defaultSize = GameConfig.getDefaultSize(viewableModel.getDimension());
+        this.defaultSize = GameConfig.getDefaultSize(
+            viewableModel.getDimension());
 
         this.setBackground(colorTheme.getFrameColor());
         this.setFocusable(true);
@@ -70,7 +71,9 @@ public class ArkanoidView extends JPanel {
          * Copied from:
          * https://stackoverflow.com/questions/13022754/java-bouncing-ball
          */
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(
+            RenderingHints.KEY_ANTIALIASING, 
+            RenderingHints.VALUE_ANTIALIAS_ON);
 
         drawGame(g2);
     }
@@ -99,9 +102,12 @@ public class ArkanoidView extends JPanel {
             box, viewableModel.getDimension(), CELLMARGIN);
 
 
-        drawCells(g2, viewableModel.getTilesOnBoard(), converter, colorTheme);
-        drawCells(g2, viewableModel.getBricksOnBoard(), converter, colorTheme);
-        drawCells(g2, viewableModel.getTilesOnPlayer(), converter, colorTheme);
+        drawCells(g2, viewableModel.getTilesOnBoard(), 
+            converter, colorTheme);
+        drawCells(g2, viewableModel.getBricksOnBoard(), 
+            converter, colorTheme);
+        drawCells(g2, viewableModel.getTilesOnPlayer(), 
+            converter, colorTheme);
         drawBall(g2, viewableModel, colorTheme);
         drawScore(g2, (int) this.getWidth() / 10, (int) UPPERMARGIN-15);
         drawHighScore(g2, (int) this.getWidth() / 3, (int) UPPERMARGIN-15);
@@ -130,8 +136,11 @@ public class ArkanoidView extends JPanel {
      * @param converter     a {@code CellPositionToPixelConverter} to convert 
      *                      cell positions to pixel coordinates
      */
-    private static void drawCells(Graphics2D g2, Iterable<GridCell<CellContent>> iterableModel,
-            CellPositionToPixelConverter converter, ColorTheme colorTheme) {
+    private static void drawCells(Graphics2D g2, 
+        Iterable<GridCell<CellContent>> iterableModel,
+        CellPositionToPixelConverter converter, 
+        ColorTheme colorTheme) {
+
         for (GridCell<CellContent> cell : iterableModel) {
             CellPosition pos = cell.pos();
             CellContent content = cell.value();
@@ -145,26 +154,32 @@ public class ArkanoidView extends JPanel {
 
 
     private void drawStartScreen(Graphics2D graphic2D) {
-        Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
+        Rectangle2D screen = new Rectangle2D.Double(
+            0, 0, this.getWidth(), this.getHeight());
         graphic2D.setColor(colorTheme.getStartColor());
         graphic2D.fill(screen);
 
         graphic2D.setFont(new Font("Algerian", Font.BOLD, 100));
         graphic2D.setColor(Color.decode("#DC143C"));
         String welcome = "Arkanoid!";
-        Inf101Graphics.drawCenteredString(graphic2D, welcome, 0, 0, this.getWidth(), this.getHeight());
+        Inf101Graphics.drawCenteredString(
+            graphic2D, welcome, 0, 0, this.getWidth(), this.getHeight());
 
         graphic2D.setFont(bodyFont);
         String letsPlay = "Press enter to start the game!";
         String pause = "Press p to pause and resume the game";
         String mode = "Press h for hard mode";
-        Inf101Graphics.drawCenteredString(graphic2D, letsPlay, 0, 0, this.getWidth(), this.getHeight() + 150);
-        Inf101Graphics.drawCenteredString(graphic2D, pause, 0, 0, this.getWidth(), this.getHeight() + 200);
-        Inf101Graphics.drawCenteredString(graphic2D, mode, 0, 0, this.getWidth(), this.getHeight() + 250);
+        Inf101Graphics.drawCenteredString(graphic2D, letsPlay, 0, 0, 
+            this.getWidth(), this.getHeight() + 150);
+        Inf101Graphics.drawCenteredString(graphic2D, pause, 0, 0, 
+            this.getWidth(), this.getHeight() + 200);
+        Inf101Graphics.drawCenteredString(graphic2D, mode, 0, 0, 
+            this.getWidth(), this.getHeight() + 250);
     }
 
     private void drawGameOverScreen(Graphics2D graphic2D) {
-        Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
+        Rectangle2D screen = new Rectangle2D.Double(
+            0, 0, this.getWidth(), this.getHeight());
         graphic2D.setColor(colorTheme.getGameOverColor());
         graphic2D.fill(screen);
         graphic2D.setFont(new Font("Georgia", Font.BOLD, 100));
@@ -172,33 +187,43 @@ public class ArkanoidView extends JPanel {
         String gameOver = "GAME OVER";
         String restart = "Press enter to restart the game";
         String highScore = "HighScore: " + viewableModel.getHighScore();
-        Inf101Graphics.drawCenteredString(graphic2D, gameOver, 0, 0, this.getWidth(), this.getHeight()/2);
+
+        Inf101Graphics.drawCenteredString(graphic2D, gameOver, 0, 0, 
+            this.getWidth(), this.getHeight()/2);
         graphic2D.setFont(bodyFont);
         graphic2D.setColor(Color.DARK_GRAY);
-        Inf101Graphics.drawCenteredString(graphic2D, restart, 0, 0, this.getWidth(), this.getHeight() + 280);
-        Inf101Graphics.drawCenteredString(graphic2D, highScore, 0, 0, this.getWidth(), this.getHeight() + 200);
+        Inf101Graphics.drawCenteredString(graphic2D, restart, 0, 0, 
+            this.getWidth(), this.getHeight() + 280);
+        Inf101Graphics.drawCenteredString(graphic2D, highScore, 0, 0, 
+            this.getWidth(), this.getHeight() + 200);
     }
 
     private void drawPauseScreen(Graphics2D graphic2D) {
-        Rectangle2D screen = new Rectangle2D.Double(0, 0, this.getWidth(), this.getHeight());
+        Rectangle2D screen = new Rectangle2D.Double(0, 0, 
+            this.getWidth(), this.getHeight());
         graphic2D.setColor(colorTheme.getPauseColor());
         graphic2D.fill(screen);
         graphic2D.setFont(header);
         graphic2D.setColor(Color.decode("#DC143C"));
         String gameOver = "Pause";
         String restart = "Press p to restart the game";
-        Inf101Graphics.drawCenteredString(graphic2D, gameOver, 0, 0, this.getWidth(), this.getHeight());
+
+        Inf101Graphics.drawCenteredString(graphic2D, gameOver, 0, 0, 
+            this.getWidth(), this.getHeight());
         graphic2D.setFont(bodyFont);
         graphic2D.setColor(Color.GRAY);
-        Inf101Graphics.drawCenteredString(graphic2D, restart, 0, 0, this.getWidth(), this.getHeight() + 100);
+        Inf101Graphics.drawCenteredString(graphic2D, restart, 0, 0, 
+            this.getWidth(), this.getHeight() + 100);
     }
 
 
-    private static void drawBall(Graphics2D g2, ViewableArkanoidModel model, ColorTheme colorTheme) {
+    private static void drawBall(Graphics2D g2, 
+        ViewableArkanoidModel model, ColorTheme colorTheme) {
+
         Double x = model.getBall().getX();
         Double y = model.getBall().getY();
-
-        Ellipse2D ball = new Ellipse2D.Double(x, y, model.getBall().getSize(), model.getBall().getSize());
+        Ellipse2D ball = new Ellipse2D.Double(x, y, 
+            model.getBall().getSize(), model.getBall().getSize());
 
         g2.setColor(colorTheme.getBallColor());
         g2.fill(ball);
@@ -217,5 +242,4 @@ public class ArkanoidView extends JPanel {
         g2.setFont(bodyFont);
         g2.drawString(score, width, height);
     }
-
 }
