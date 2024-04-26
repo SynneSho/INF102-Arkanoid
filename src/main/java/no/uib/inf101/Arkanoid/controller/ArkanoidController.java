@@ -33,18 +33,19 @@ public class ArkanoidController implements KeyListener {
     public void keyPressed(KeyEvent e) {
 
         if (model.getGameState() == GameState.START) {
+            if (e.getKeyCode() == KeyEvent.VK_H) {
+                model.changeVelocity(-8);
+            }
             if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                 model.setGameState(GameState.ACTIVE_GAME);
                 model.setTimer();
             }
         }
-
         if (model.getGameState() == GameState.PAUSE) {
             if (e.getKeyCode() == KeyEvent.VK_P) {
                 model.setGameState(GameState.ACTIVE_GAME);
             }
         }
-
         else if (model.getGameState() == GameState.ACTIVE_GAME) {
             if (e.getKeyCode() == KeyEvent.VK_LEFT) {
                 model.movePlayer(-1);

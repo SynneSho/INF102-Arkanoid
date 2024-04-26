@@ -157,8 +157,10 @@ public class ArkanoidView extends JPanel {
         graphic2D.setFont(bodyFont);
         String letsPlay = "Press enter to start the game!";
         String pause = "Press p to pause and resume the game";
+        String mode = "Press h for hard mode";
         Inf101Graphics.drawCenteredString(graphic2D, letsPlay, 0, 0, this.getWidth(), this.getHeight() + 150);
         Inf101Graphics.drawCenteredString(graphic2D, pause, 0, 0, this.getWidth(), this.getHeight() + 200);
+        Inf101Graphics.drawCenteredString(graphic2D, mode, 0, 0, this.getWidth(), this.getHeight() + 250);
     }
 
     private void drawGameOverScreen(Graphics2D graphic2D) {

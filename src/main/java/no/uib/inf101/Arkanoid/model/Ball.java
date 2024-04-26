@@ -28,8 +28,8 @@ public class Ball {
     public void setStartPos() {
         this.x = 480;
         this.y = 580;
-        this.xVelocity = -5.5;
-        this.yVelocity = -5.5;
+        this.xVelocity = -6.0;
+        this.yVelocity = -6.0;
     }
 
     /**
@@ -54,12 +54,9 @@ public class Ball {
         this.yVelocity = -yVelocity;
     }
 
-    public double getXv() {
-        return this.xVelocity;
-    }
-
-    public double getYv() {
-        return this.yVelocity;
+    public void setVelocity(int v) {
+        this.xVelocity = v;
+        this.yVelocity = v;
     }
 
     public double getX() {

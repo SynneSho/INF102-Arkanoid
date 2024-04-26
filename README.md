@@ -10,3 +10,6 @@ Når spillet åpnes vises en startskjerm, trykk enter for å starte spillet.
 Paddelen styres med piltastene (høyre og venstre)
 p for pause og resume.
 Enter for å starte spillet på nytt etter game over!
+
+
+Link til Youtube film: https://youtu.be/aNcHCUjmXdQ

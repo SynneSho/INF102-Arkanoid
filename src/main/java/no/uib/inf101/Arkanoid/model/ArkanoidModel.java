@@ -29,7 +29,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.ball = ball;
         this.bricks = new ArrayList<>();
         this.gameState = GameState.START;
-        this.gameRate = 16; // vurdere å ikke ha denne som feltvariabel, men hente i en metode?
+        this.gameRate = 20;
         this.score = 0;
         this.highScore = 0;
         
@@ -90,6 +90,11 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         return this.score;
     }
 
+    @Override 
+    public void changeVelocity(int v) {
+        ball.setVelocity(v);
+    }
+
     /**
      * Moves the ball on the board, checks for collisions with the walls, 
      * the player and bricks. It handles the interactions when a collision 
@@ -101,37 +106,20 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
         this.ball, this.bricks, this.board, this.player);
         
         ball.moveBall();
-        check.collisionWithWall();
-        check.collisionwithPlayer();
 
         if (!(check.legalBallMove())) {
             this.gameState = GameState.GAME_OVER;
         }
 
+        check.collisionWithWall();
+        check.collisionwithPlayer();
+
         for (Brick brick : bricks) {
             if (check.checkCollision(this.ball, brick)) {
-                changeContent(brick);
+                brick.changeContent();
                 updateBrickList();
                 updateScore();
             }
-        }
-    }
-
-    /**
-     * Updates the {@link CellContent} on the brick that is hit
-     * Checks if the board is empty, and updates the score.
-     * 
-     * @param brick
-     */
-    private void changeContent(Brick brick) {
-        if (brick.getContent() == CellContent.BASIC_BRICK) {
-            brick.setContent(CellContent.EMPTY);
-        }
-        else if (brick.getContent() == CellContent.STRONG_BRICK) {
-            brick.setContent(CellContent.BASIC_BRICK);
-        }
-        else if (brick.getContent() == CellContent.STRONGER_BRICK) {
-            brick.setContent(CellContent.STRONG_BRICK);
         }
         if (emptyBoard()) {
             ball.setStartPos();
@@ -216,7 +204,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
      */
     private void levelOneBricks() {
         int limitLeftCol = 4;
-        int limitRightCol = 25;
+        int limitRightCol = board.cols() - 4;
         int limitUpperRow = 2;
         int limitLowerRow = board.rows() / 2;
         
@@ -224,7 +212,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
             for (int col = limitLeftCol; col < limitRightCol; col += 2) {
                 CellPosition pos = new CellPosition(row, col);
                 Brick brick = new Brick(pos);
-                if (row <= limitUpperRow + 1) {
+                if (row == limitUpperRow || row == limitLowerRow-1) {
                     brick.setContent(CellContent.STRONG_BRICK);
                 }
                 bricks.add(brick);
@@ -237,7 +225,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
      */
     private void levelTwoBricks() {
         int limitLeftCol = 4;
-        int limitRightCol = 25;
+        int limitRightCol = board.cols() - 4;
         int limitUpperRow = 2;
         int limitLowerRow = board.rows() / 2;
         
@@ -246,7 +234,7 @@ public class ArkanoidModel implements ViewableArkanoidModel, ControllableArkanoi
                 CellPosition pos = new CellPosition(row, col);
                 Brick brick = new Brick(pos);
                 if (row % 2 == 0) {
-                    brick.setContent(CellContent.STRONG_BRICK);
+                    brick.setContent(CellContent.STRONGER_BRICK);
                 }
                 bricks.add(brick);
             }

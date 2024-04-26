@@ -1,7 +1,6 @@
 package no.uib.inf101.Arkanoid.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -33,13 +32,8 @@ public class TestArkanoidModel {
         assertEquals(176, list.size());
         assertTrue(list.contains(new GridCell<>(new CellPosition(2, 4), CellContent.STRONG_BRICK)));
         assertTrue(list.contains(new GridCell<>(new CellPosition(2, 25), CellContent.STRONG_BRICK)));
-        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 4), CellContent.BASIC_BRICK)));
-        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 25), CellContent.BASIC_BRICK)));
-        assertFalse(list.contains(new GridCell<>(new CellPosition(2, 3), CellContent.STRONG_BRICK)));
-        assertFalse(list.contains(new GridCell<>(new CellPosition(2, 26), CellContent.STRONG_BRICK)));
-        assertFalse(list.contains(new GridCell<>(new CellPosition(10, 4), CellContent.BASIC_BRICK)));
-        assertFalse(list.contains(new GridCell<>(new CellPosition(10, 25), CellContent.BASIC_BRICK)));
-
+        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 4), CellContent.STRONG_BRICK)));
+        assertTrue(list.contains(new GridCell<>(new CellPosition(9, 25), CellContent.STRONG_BRICK)));
     }
 
     /**

@@ -53,4 +53,12 @@ public interface ControllableArkanoidModel {
      */
     void setTimer();
 
+    /**
+     * Changes the velocity on both xVelocity
+     * and yVelocity
+     * 
+     * @param v the new velocity
+     */
+    void changeVelocity(int v);
+
 }

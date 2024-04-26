@@ -43,6 +43,26 @@ public class Brick implements Iterable<GridCell<CellContent>>{
         return list.iterator();
     }
 
+
+    /**
+     * Updates the {@link CellContent} on the brick that is hit.
+     * 
+     * @param brick
+     */
+    public void changeContent() {
+        if (this.getContent() == CellContent.BASIC_BRICK) {
+            this.setContent(CellContent.EMPTY);
+        }
+        else if (this.getContent() == CellContent.STRONG_BRICK) {
+            this.setContent(CellContent.BASIC_BRICK);
+        }
+        else if (this.getContent() == CellContent.STRONGER_BRICK) {
+            this.setContent(CellContent.STRONG_BRICK);
+        }
+    }
+
+
+
     public CellPosition getPos(){
         return this.pos;
     }
